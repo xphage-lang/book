@@ -1,0 +1,39 @@
+// TCP over loopback: listen on an ephemeral port (0), connect to
+// ourselves, exchange one message. No external network is touched.
+// Fallible calls return Result<_, IoError>.
+~link "net"
+
+pulse main() {
+    probe tcp_listen("127.0.0.1", 0) {
+        diverge Result.Err(e) -> beam f"listen failed, kind {e.kind}"
+        diverge Result.Ok(listener) -> {
+            probe tcp_listener_port(listener) {
+                diverge Result.Err(e) -> beam f"port failed, kind {e.kind}"
+                diverge Result.Ok(port) -> {
+                    probe tcp_connect("127.0.0.1", port) {
+                        diverge Result.Err(e) -> beam f"connect failed, kind {e.kind}"
+                        diverge Result.Ok(client) -> {
+                            probe tcp_accept(listener) {
+                                diverge Result.Err(e) -> beam f"accept failed, kind {e.kind}"
+                                diverge Result.Ok(server) -> {
+                                    probe tcp_send_all(client, "hello server") {
+                                        diverge Result.Ok(n) -> beam f"client sent {n} bytes"
+                                        diverge Result.Err(e) -> beam f"send failed, kind {e.kind}"
+                                    }
+                                    probe tcp_recv(server, 64) {
+                                        diverge Result.Ok(msg) -> beam f"server received: {msg}"
+                                        diverge Result.Err(e) -> beam f"recv failed, kind {e.kind}"
+                                    }
+                                    tcp_close(client)
+                                    tcp_close(server)
+                                    tcp_listener_close(listener)
+                                    beam "done"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
