@@ -1,0 +1,18 @@
+// The os module: platform, environment variables, process exit codes.
+// os_platform/os_arch output depends on the machine you run on.
+~link "os"
+
+pulse main() {
+    beam f"platform: {os_platform()}"
+    beam f"arch: {os_arch()}"
+    beam f"64-bit? {os_is_64bit()}"
+    probe os_env_set("XPHAGE_BOOK_DEMO", "yes") {
+        diverge Result.Ok(v) -> beam f"env set ok: {v}"
+        diverge Result.Err(e) -> beam f"env set failed, kind {e.kind}"
+    }
+    probe os_env_get("XPHAGE_BOOK_DEMO") {
+        diverge Option.Some(v) -> beam f"env value: {v}"
+        diverge Option.None -> beam "env value: none"
+    }
+    beam f"os_exec(\"true\") exit code: {os_exec(\"true\")}"
+}
