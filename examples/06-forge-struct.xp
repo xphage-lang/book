@@ -1,0 +1,26 @@
+// forge is a struct. Fields are separated by whitespace/newlines,
+// not commas. spawn creates a value; impl adds inherent methods.
+forge User {
+    name: str = ""
+    score: int = 0
+    admin: bool = false
+}
+
+impl User {
+    pulse describe(self) -> str {
+        return f"{self.name} (score {self.score})"
+    }
+    pulse points_to(self, target: int) -> int {
+        return target - self.score
+    }
+}
+
+pulse main() {
+    shadow alice = spawn User { name: "Alice" score: 80 admin: true }
+    atom bob = spawn User { name: "Bob" }
+    beam alice.describe()
+    beam f"alice needs {alice.points_to(100)} more points"
+    beam f"bob: {bob.name}, score {bob.score}, admin {bob.admin}"
+    alice.score += 5
+    beam f"alice score now {alice.score}"
+}
