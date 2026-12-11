@@ -1,0 +1,9 @@
+// proc captures shell output; env reads environment variables;
+// chronos sleeps; bypass runs a shell command.
+pulse main() {
+    atom branch = proc "echo xphage"
+    beam f"proc said: {branch}"
+    bypass "true"
+    chronos 10
+    beam "system calls done"
+}
