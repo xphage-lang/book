@@ -1,0 +1,18 @@
+// Generic pulses: the type parameter is inferred from the argument.
+pulse identity<T>(value: T) -> T {
+    return value
+}
+
+pulse first_or<T>(xs: ref Vec<T>, fallback: T) -> T {
+    if xs.len() > 0 { return xs.get(0) }
+    return fallback
+}
+
+pulse main() {
+    beam f"identity int: {identity(42)}"
+    beam f"identity str: {identity(\"xphage\")}"
+    shadow names: Vec<str> = spawn Vec<str> { }
+    beam f"empty vec: {first_or(names, \"nobody\")}"
+    names.push("Ada")
+    beam f"first: {first_or(names, \"nobody\")}"
+}
