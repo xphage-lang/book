@@ -41,3 +41,33 @@ Chapter 2 already met `json`: `json_parse`, Option-returning accessors, and `jso
 ```
 
 The `net` module provides TCP and UDP sockets, an HTTP client and server, and TLS/HTTPS with certificate verification on by default.
+
+## Parsing strings
+
+```xphage
+{{#include ../examples/25-string-parse.xp}}
+```
+
+## Collection helpers
+
+```xphage
+{{#include ../examples/26-collections-helpers.xp}}
+```
+
+## Random numbers and statistics
+
+The `math` module's `Rng` is explicit-state and seeded — the same seed always produces the same sequence, which makes tests reproducible.
+
+```xphage
+{{#include ../examples/27-math-rng.xp}}
+```
+
+## Building JSON
+
+```xphage
+{{#include ../examples/28-json-build.xp}}
+```
+
+## Core
+
+The `core` module provides `Option`, `Result`, ordering helpers, `Default`/`Clone`/`Display`/`Debug` nexuses, checked numeric helpers and `fmt_*` formatting — the vocabulary the rest of the standard library speaks.
