@@ -1,0 +1,18 @@
+pulse total(xs: ref Vec<int>) -> int {
+    shadow s = 0
+    for x in xs {
+        s += x
+    }
+    return s
+}
+
+pulse consume(xs: own Vec<int>) -> int { return xs.len() }
+
+pulse main() {
+    shadow scores: Vec<int> = spawn Vec<int> { }
+    scores.push(10)
+    scores.push(32)
+    beam total(scores)
+    beam scores.len()
+    beam consume(scores)
+}
