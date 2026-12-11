@@ -1,0 +1,18 @@
+// atom = immutable binding, shadow = mutable binding.
+// Semicolons are optional; one statement per line is the house style.
+pulse main() {
+    atom score: int = 42
+    atom ratio: float = 3.14
+    atom language: str = "XPhage"
+    atom ready: bool = true
+    atom initial: char = 'X'
+    shadow count = 0
+    count += 1
+    count = count + 1
+    beam f"score={score} ratio={ratio} language={language}"
+    beam f"ready={ready} initial={initial} count={count}"
+    beam f"int division 7 / 2 = {7 / 2}, remainder 7 % 2 = {7 % 2}"
+    beam f"float division 7.0 / 2.0 = {7.0 / 2.0}"
+    beam f"cast(3.9, int) = {cast(3.9, int)}"
+    beam f"comparison 42 > 10 is {42 > 10}"
+}
