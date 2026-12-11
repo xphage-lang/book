@@ -23,7 +23,7 @@ xphage models.xh main.xp0       # logic + execution layers
 xphage split main.xp            # split a .xp into .xh + .xui + .xp0
 ```
 
-Start in one file; split when the project asks for structure.
+Start in one file; split when the project asks for structure. The compiler validates the layers — an execution statement in a `.xh` Logic file, or a UI declaration outside `.xui`, draws a diagnostic pointing you to the right layer. A `.xp` file is internally separated into Logic, UI and Execution layers and reassembled in that order, which is why the two architectures are one language, not two.
 
 ## Projects with XPM
 
