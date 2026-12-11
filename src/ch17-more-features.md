@@ -1,8 +1,15 @@
 # More Language Features
 
+You have met the core of XPhage. This chapter collects the features
+that round out everyday programs: module state and events,
+constants, exact numeric widths, talking to the system, and the
+diagnostics and style that tie it together.
+
 ## Module state with `flux`, events with `emit` / `absorb`
 
-`flux` is the language's module-level mutable state. `absorb` registers a handler for a named event; `emit` fires it.
+`flux` is the language's module-level mutable state. `absorb`
+registers a handler for a named event; `emit` fires it. Together
+they give a module a memory and a way to react:
 
 ```xphage
 {{#include ../examples/21-flux-events.xp}}
@@ -13,31 +20,57 @@ purchase: book (count 1)
 purchase: pen (count 2)
 ```
 
+Each purchase updates the `flux` counter and last-event name, then
+emits `"purchase"`; the `absorb` handler reads the updated state and
+reports it. Use `flux` sparingly and deliberately — shared mutable
+state is powerful precisely because every pulse in the module can
+see it.
+
 ## Constants with `global`
+
+For values that never change, `global` declares a module-level
+string constant, visible in every pulse:
 
 ```xphage
 {{#include ../examples/24-constants.xp}}
 ```
 
+Name your application, tagline and other fixed text once, and refer
+to the name everywhere instead of repeating the literal.
+
 ## Sized numerics and `char`
 
-Beyond `int` and `float`, exact widths are available — `i8`–`i64`, `u8`–`u64`, `isize`, `usize`, `f32`, `f64`, `byte` — with explicit `cast` conversions and `sizeof`.
+Beyond `int` and `float`, exact widths are available — `i8`–`i64`,
+`u8`–`u64`, `isize`, `usize`, `f32`, `f64`, `byte` — with explicit
+`cast` conversions and `sizeof`. Reach for them when a format, a
+protocol or a file layout dictates the width:
 
 ```xphage
 {{#include ../examples/23-sized-numerics.xp}}
 ```
 
+Conversions are explicit `cast(value, type)` calls, so a narrowing
+or widening is always visible in the source. A `char` literal uses
+single quotes, as `'X'` shows.
+
 ## Talking to the system
 
-`proc` captures a shell command's output, `bypass` runs one, `chronos` sleeps, and `env.NAME` reads an environment variable. For fallible, programmatic access the `os` module returns `Option`/`Result` (Chapter 15).
+`proc` captures a shell command's output, `bypass` runs one,
+`chronos` sleeps, and `env.NAME` reads an environment variable. For
+fallible, programmatic access the `os` module returns
+`Option`/`Result` (Chapter 15):
 
 ```xphage
 {{#include ../examples/22-system.xp}}
 ```
 
+These are the quick, script-like tools; when a failure must be
+handled rather than assumed away, prefer the `os` and `io` modules.
+
 ## Diagnostics that teach
 
-Compiler errors carry a stable code, a source span with carets, and help text:
+Compiler errors carry a stable code, a source span with carets, and
+help text:
 
 ```text
 error[XP2001]: cannot find value `missing_name` in this scope
@@ -47,6 +80,16 @@ error[XP2001]: cannot find value `missing_name` in this scope
   |          ^^^^^^^^^^^^
 ```
 
+The code is stable enough to search for, the span points at the
+exact name, and the help text explains the fix. Diagnostics are
+part of the medium-learning-curve promise: the compiler teaches
+rather than blocks.
+
 ## Style
 
-Semicolons are fully optional. The house style is one statement per line, braces delimiting blocks, `atom` by default and `shadow` only for real mutation.
+Semicolons are fully optional. The house style is one statement per
+line, braces delimiting blocks, `atom` by default and `shadow` only
+for real mutation. Write code that reads top to bottom, name things
+for what they mean, and let `probe` and `?` keep error handling
+visible. From here, the Appendix is your quick reference — and the
+registry is where your next package comes from.
