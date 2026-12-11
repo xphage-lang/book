@@ -1,0 +1,22 @@
+# Summary
+
+[Foreword](foreword.md)
+[Introduction](introduction.md)
+
+- [Getting Started](ch01-getting-started.md)
+- [Project: A Score Tracker](ch02-project-score-tracker.md)
+- [Common Programming Concepts](ch03-common-concepts.md)
+- [Understanding Ownership](ch04-ownership.md)
+- [Using Forges to Structure Data](ch05-forge.md)
+- [Nexuses: Shared Behaviour](ch06-nexus.md)
+- [Enums and Pattern Matching](ch07-enums-probe.md)
+- [Packages, Modules and the Tri-Modular Architecture](ch08-packages-modules.md)
+- [Common Collections](ch09-collections.md)
+- [Error Handling](ch10-error-handling.md)
+- [Generic Types](ch11-generics.md)
+- [Writing Automated Tests](ch12-testing.md)
+- [An I/O Project: Building a Command Line Program](ch13-io-project.md)
+- [More About XPM and Spore](ch14-xpm-spore.md)
+- [The Standard Library](ch15-stdlib.md)
+- [Backends and Toolchains](ch16-backends.md)
+- [Appendix](appendix.md)
