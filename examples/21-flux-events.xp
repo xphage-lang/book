@@ -1,0 +1,14 @@
+// flux is module-level mutable state; emit/absorb is the event bus.
+flux counter: int = 0
+flux last_event: str = ""
+absorb "purchase" {
+    beam f"purchase: {last_event} (count {counter})"
+}
+pulse main() {
+    counter = counter + 1
+    last_event = "book"
+    emit "purchase" {}
+    counter = counter + 1
+    last_event = "pen"
+    emit "purchase" {}
+}
