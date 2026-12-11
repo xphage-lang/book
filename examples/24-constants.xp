@@ -1,0 +1,10 @@
+// global is a module-level string constant, visible in every pulse.
+// For other module-level values, flux (Chapter 17) holds state.
+global APP_NAME = "XPhage"
+global TAGLINE = "From Silicon to the Stars"
+pulse greet() -> str {
+    return f"{APP_NAME} — {TAGLINE}"
+}
+pulse main() {
+    beam greet()
+}
