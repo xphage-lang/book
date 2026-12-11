@@ -1,0 +1,35 @@
+// nexus is a trait: it declares methods, impl ... for provides them.
+// Inside nexus/impl, methods omit the pulse keyword and self is implicit.
+// A generic pulse can require a nexus bound: <T: Animal>.
+nexus Animal {
+    speak() -> str
+    name() -> str
+    legs() -> int
+    describe() -> str { return f"{self.name()} says {self.speak()}" }
+}
+
+forge Dog { name: str = "" }
+forge Cat { name: str = "" }
+
+impl Animal for Dog {
+    speak() -> str { return "Woof" }
+    name() -> str { return self.name }
+    legs() -> int { return 4 }
+}
+
+impl Animal for Cat {
+    speak() -> str { return "Meow" }
+    name() -> str { return self.name }
+    legs() -> int { return 4 }
+}
+
+pulse introduce<T: Animal>(a: T) -> str {
+    return f"{a.describe()} on {a.legs()} legs"
+}
+
+pulse main() {
+    atom rex = spawn Dog { name: "Rex" }
+    atom tom = spawn Cat { name: "Tom" }
+    beam introduce(rex)
+    beam introduce(tom)
+}
