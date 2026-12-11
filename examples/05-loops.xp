@@ -1,0 +1,22 @@
+// for over a half-open range 0..5, while, break and continue.
+pulse main() {
+    shadow total = 0
+    for i in 0..5 {
+        total += i
+    }
+    beam f"sum 0..5 = {total}"
+
+    shadow n = 0
+    shadow odds = 0
+    while n < 10 {
+        n += 1
+        if n % 2 == 0 { continue }
+        if n > 7 { break }
+        odds += n
+    }
+    beam f"odd sum up to 7 = {odds}"
+
+    for i in 1..4 {
+        beam f"i = {i}"
+    }
+}
