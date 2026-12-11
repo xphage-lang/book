@@ -1,0 +1,37 @@
+// Ownership qualifiers on parameters:
+//   ref T     read-only borrow
+//   mut_ref T mutable borrow (changes are visible to the caller)
+//   own T     takes ownership of the value
+forge Counter { n: int = 0 }
+
+pulse read_counter(c: ref Counter) -> int {
+    return c.n
+}
+
+pulse bump(c: mut_ref Counter) {
+    c.n += 1
+}
+
+pulse total(xs: ref Vec<int>) -> int {
+    shadow sum = 0
+    for i in 0..xs.len() {
+        sum += xs.get(i)
+    }
+    return sum
+}
+
+pulse consume(xs: own Vec<int>) -> int {
+    return xs.len()
+}
+
+pulse main() {
+    shadow counter = spawn Counter { n: 41 }
+    bump(counter)
+    beam f"counter after bump: {read_counter(counter)}"
+    shadow scores: Vec<int> = spawn Vec<int> { }
+    scores.push(10)
+    scores.push(20)
+    scores.push(12)
+    beam f"total via ref: {total(scores)}"
+    beam f"len via own: {consume(scores)}"
+}
