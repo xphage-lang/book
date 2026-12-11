@@ -1,0 +1,10 @@
+// Sized numeric types with explicit cast conversions.
+pulse main() {
+    atom small: i32 = cast(42, i32)
+    atom big: u64 = cast(1000000, u64)
+    atom ratio: f32 = cast(1.5, f32)
+    beam f"i32={small} u64={big} f32={ratio}"
+    beam f"sizeof(int)={sizeof(int)} sizeof(i32)={sizeof(i32)}"
+    atom letter: char = 'X'
+    beam f"char: {letter}"
+}
