@@ -1,0 +1,13 @@
+// The math module: libm functions plus integer helpers and constants.
+~link "math"
+
+pulse main() {
+    beam f"sqrt(16.0) = {sqrt(16.0)}"
+    beam f"pow(2.0, 10.0) = {pow(2.0, 10.0)}"
+    beam f"floor(3.7) = {floor(3.7)}, ceil(3.2) = {ceil(3.2)}"
+    beam f"abs(-8.5) = {abs(-8.5)}"
+    beam f"min(3, 7) = {min(3, 7)}, max(3, 7) = {max(3, 7)}"
+    beam f"clamp(99, 0, 10) = {clamp(99, 0, 10)}"
+    beam f"gcd(12, 18) = {gcd(12, 18)}, lcm(4, 6) = {lcm(4, 6)}"
+    beam f"PI = {PI}"
+}
