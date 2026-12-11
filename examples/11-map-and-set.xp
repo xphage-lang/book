@@ -1,0 +1,25 @@
+// Map<K, V> and Set<T> are built in; the collections module adds
+// Option-returning helpers such as map_get.
+~link "collections"
+
+pulse main() {
+    shadow ages: Map<str, int> = spawn Map<str, int> { }
+    ages.set("Ada", 36)
+    ages.set("Grace", 85)
+    beam f"Ada is {ages.get(\"Ada\")}"
+    beam f"has Grace? {ages.has(\"Grace\")}, has Alan? {ages.has(\"Alan\")}"
+    beam f"Alan or -1: {ages.get_or(\"Alan\", -1)}"
+    probe map_get(ages, "Grace") {
+        diverge Option.Some(v) -> beam f"map_get Grace = {v}"
+        diverge Option.None -> beam "map_get Grace = none"
+    }
+    beam f"entries = {ages.len()}"
+    ages.remove("Ada")
+    beam f"after remove, entries = {ages.len()}"
+
+    shadow tags: Set<str> = spawn Set<str> { }
+    beam f"add xphage: {tags.add(\"xphage\")}"
+    beam f"add xphage again: {tags.add(\"xphage\")}"
+    tags.add("rust")
+    beam f"tags len = {tags.len()}, has rust? {tags.has(\"rust\")}"
+}
