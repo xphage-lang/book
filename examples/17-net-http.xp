@@ -1,0 +1,20 @@
+// The net module: TCP/UDP sockets and an HTTP client.
+// http_parse_response parses a raw response without any network;
+// http_get(host, port, path) does the real request over a socket.
+~link "net"
+
+pulse main() {
+    beam f"200 means: {http_status_text(200)}"
+    beam f"404 means: {http_status_text(404)}"
+    probe http_parse_response("HTTP/1.0 200 OK\nContent-Type: text/plain\n\nhello body") {
+        diverge Result.Ok(r) -> {
+            beam f"status: {r.status}"
+            beam f"body: {r.body}"
+        }
+        diverge Result.Err(e) -> beam f"parse failed, kind {e.kind}"
+    }
+    probe http_parse_response("garbage") {
+        diverge Result.Ok(r) -> beam "unexpected success"
+        diverge Result.Err(e) -> beam f"garbage rejected, kind {e.kind} ({io_error_kind_name(e.kind)})"
+    }
+}
