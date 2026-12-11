@@ -1,0 +1,16 @@
+// The string module: str_* free functions, plus the |> pipeline.
+~link "string"
+
+pulse main() {
+    atom raw = "  Hello, XPhage  "
+    beam f"trimmed: [{str_trim(raw)}]"
+    beam f"upper: {str_upper(\"hello\")}, lower: {str_lower(\"HELLO\")}"
+    beam f"len: {str_len(\"hello\")}, contains phage? {str_contains(\"xphage\", \"phage\")}"
+    beam f"replace: {str_replace(\"a-b-c\", \"-\", \"+\")}"
+    atom parts = str_split("ada,grace,alan", ",")
+    beam f"split into {parts.len()} parts, first {parts.get(0)}"
+    beam f"joined: {str_join(parts, \" + \")}"
+    atom cleaned = "  hello  " |> str_trim |> str_upper
+    beam f"pipeline: {cleaned}"
+    beam f"repeat: {str_repeat(\"ab\", 3)}, reverse: {str_reverse(\"abc\")}"
+}
