@@ -1,0 +1,21 @@
+// Vec<T> is built in: spawn an empty one, push, get, pop, len.
+// Iterate with an index loop (portable across backends).
+pulse main() {
+    shadow scores: Vec<int> = spawn Vec<int> { }
+    scores.push(92)
+    scores.push(88)
+    scores.push(95)
+    beam f"len = {scores.len()}"
+    beam f"first = {scores.get(0)}, last = {scores.get(2)}"
+    shadow total = 0
+    for i in 0..scores.len() {
+        total += scores.get(i)
+    }
+    beam f"total = {total}"
+    beam f"popped = {scores.pop()}, len now {scores.len()}"
+    beam f"empty? {scores.is_empty()}"
+    shadow names: Vec<str> = spawn Vec<str> { }
+    names.push("Ada")
+    names.push("Grace")
+    beam f"{names.get(0)} and {names.get(1)}"
+}
