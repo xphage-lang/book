@@ -1,0 +1,19 @@
+// pulse declares a function; -> gives the return type.
+// pulse main() -> int sets the process exit code.
+pulse greet(name: str) -> str {
+    return f"Hello, {name}!"
+}
+
+pulse factorial(n: int) -> int {
+    if n <= 1 { return 1 }
+    return n * factorial(n - 1)
+}
+
+pulse add(a: int, b: int) -> int { return a + b }
+
+pulse main() -> int {
+    beam greet("Ada")
+    beam f"factorial(5) = {factorial(5)}"
+    beam f"add(20, 22) = {add(20, 22)}"
+    return 0
+}
