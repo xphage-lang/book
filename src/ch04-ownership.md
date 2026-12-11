@@ -91,15 +91,40 @@ Pair this with the habit from Chapter 3 — `atom` unless you mean mutation —
 and most ownership questions answer themselves while you write the
 signature, before the body exists.
 
+## The checker enforces it
+
+Since v0.1.1 the compiler checks the model, and teaches when it
+objects:
+
+```xphage
+{{#include ../examples/31-ownership-move.xp}}
+```
+
+```text
+42
+2
+2
+```
+
+`total` borrows `scores` read-only, so `scores` is still yours
+afterwards. `consume` takes it with `own` — that *moves* it, and
+using `scores` after the call is error **XP3001** (use of moved
+value), with help text suggesting `ref`, a copy, or a fresh
+value. Borrowing the same variable twice in one call where one
+borrow is `mut_ref` is **XP3002**, and mutating through a
+read-only `ref` parameter is **XP3003**. Scalars (`int`, `float`,
+`bool`, `char`) copy and never move. Run `xphage --explain
+XP3001` for the long-form explanation of any code.
+
 ## Where this is going
 
-Today the model is `own`/`ref`/`mut_ref` qualifiers with value semantics
-and bounds-checked containers. The stated direction is to deepen the
-guarantees behind that same simple surface — stronger checking of how
-borrows are used, and diagnostics that explain a problem and suggest the
-fix — toward Rust level or close, without letting the learning curve climb
-to Rust's. The surface you are learning in this chapter is the surface that
-stays; each release strengthens what stands behind it.
+Today the model is `own`/`ref`/`mut_ref` qualifiers with value semantics,
+bounds-checked containers, and the move/borrow checks above. The
+stated direction is to deepen the guarantees behind that same simple
+surface — toward Rust level or close, without letting the learning
+curve climb to Rust's. The surface you are learning in this chapter
+is the surface that stays; each release strengthens what stands
+behind it.
 
 ## Summary
 
