@@ -5,13 +5,14 @@ the same program behaves the same on each. That agreement is a
 design rule, not an accident: a program's meaning belongs to the
 language, not to whichever backend happened to compile it.
 
-## The three backends
+## The backends
 
 | Backend | Path |
 |---|---|
 | Transpiler (default) | AST → C++17 → native binary |
 | LLVM | AST → LLVM IR → native binary (`--backend=llvm`) |
 | XIL | AST → XIL IR → C++ codegen → native binary (`--backend=xil`) |
+| XIL native | AST → XIL IR → x86_64 ELF → native binary (`--backend=xil-native`) |
 
 - The **transpiler** is the default. It lowers your program to
   C++17 and lets your system C++ compiler produce the native
@@ -19,15 +20,24 @@ language, not to whichever backend happened to compile it.
 - The **LLVM** backend lowers to LLVM IR and compiles natively
   through LLVM, for the optimisation pipeline that ecosystem
   provides.
-- **XIL** is XPhage's own intermediate representation. Today it
-  generates C++ from that IR; XIL is an independent backend in its
-  own right, and gaining its own native codegen is the direction
-  of the v0.1.1 release — LLVM optional, not mandatory.
+- **XIL** is XPhage's own intermediate representation, generating
+  C++ from that IR.
+- **XIL native** (v0.1.1) is XIL's own native codegen: the IR
+  lowers directly to an x86_64 ELF object — no LLVM, no generated
+  C++ — and links against the runtime. LLVM is optional, not
+  mandatory. Today it runs on x86_64 Linux and covers scalars,
+  strings, control flow, calls, closures over scalar captures,
+  `probe` patterns and more; a construct it does not support yet
+  (collections and forge/enum values, for example) is a hard
+  error naming the construct, never a silent switch to another
+  backend. For those programs, `--backend=xil` or
+  `--backend=llvm` is the path.
 
 ```sh
 xphage main.xp
 xphage --backend=llvm main.xp
 xphage --backend=xil main.xp
+xphage --backend=xil-native main.xp   # x86_64 Linux
 xphage -O main.xp          # optimised build
 xphage --emit=cpp main.xp  # inspect the generated C++
 xphage repl                # interactive REPL
