@@ -1,0 +1,33 @@
+// The json module: json_parse returns Result<Json, JsonError>;
+// accessors return Option. Stringified keys are sorted.
+~link "json"
+
+pulse or_null(o: Option<Json>) -> Json {
+    probe o {
+        diverge Option.Some(v) -> { return v }
+        diverge Option.None -> { return Json.Null }
+    }
+    return Json.Null
+}
+
+pulse main() {
+    probe json_parse("{\"name\":\"Ada\",\"scores\":[92,88,95]}") {
+        diverge Result.Ok(doc) -> {
+            probe json_as_string(or_null(json_get(doc, "name"))) {
+                diverge Option.Some(name) -> beam f"name: {name}"
+                diverge Option.None -> beam "name: none"
+            }
+            atom scores = or_null(json_get(doc, "scores"))
+            probe json_len(scores) {
+                diverge Option.Some(count) -> beam f"{count} scores, first {json_stringify(or_null(json_at(scores, 0)))}"
+                diverge Option.None -> beam "no scores"
+            }
+            beam json_stringify_pretty(doc)
+        }
+        diverge Result.Err(e) -> beam "parse failed"
+    }
+    probe json_parse("{not json}") {
+        diverge Result.Ok(doc) -> beam "unexpected success"
+        diverge Result.Err(e) -> beam "invalid JSON correctly rejected"
+    }
+}
