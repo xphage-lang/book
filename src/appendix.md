@@ -43,7 +43,7 @@ optional; one statement per line is the house style.
 
 | Tool | Purpose |
 |---|---|
-| `xphage` | Compiler (transpiler, LLVM and XIL backends) |
+| `xphage` | Compiler (transpiler, LLVM, XIL and XIL native backends; `xphage --explain XPxxxx` explains diagnostics) |
 | `xpm` | Package manager and project builder |
 | `xforge` | Toolchain installer and updater |
 | Spore | Decentralised package registry |
