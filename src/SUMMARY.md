@@ -19,4 +19,5 @@
 - [More About XPM and Spore](ch14-xpm-spore.md)
 - [The Standard Library](ch15-stdlib.md)
 - [Backends and Toolchains](ch16-backends.md)
+- [More Language Features](ch17-more-features.md)
 - [Appendix](appendix.md)
