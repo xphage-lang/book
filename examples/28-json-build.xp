@@ -1,0 +1,16 @@
+~link "json"
+pulse set_or(doc: Json, key: str, value: Json) -> Json {
+    probe json_set(doc, key, value) {
+        diverge Option.Some(next) -> { return next }
+        diverge Option.None -> { return doc }
+    }
+    return doc
+}
+pulse main() {
+    shadow doc = json_object_empty()
+    doc = set_or(doc, "name", json_string("Ada"))
+    doc = set_or(doc, "score", json_number(95.0))
+    doc = set_or(doc, "admin", json_bool(true))
+    beam json_stringify_pretty(doc)
+    beam f"has name: {json_has(doc, \"name\")}, kind: {json_kind(doc)}"
+}
