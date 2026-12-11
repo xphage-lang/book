@@ -1,0 +1,15 @@
+[book]
+title = "The XPhage Programming Language"
+authors = ["Nahid Hasan", "AeonCoreX"]
+language = "en"
+src = "src"
+
+[output.html]
+git-repository-url = "https://github.com/xphage-lang/book"
+edit-url-template = "https://github.com/xphage-lang/book/edit/main/{path}"
+default-theme = "navy"
+preferred-dark-theme = "navy"
+
+[output.html.search]
+enable = true
+
