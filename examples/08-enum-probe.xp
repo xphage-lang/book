@@ -1,0 +1,27 @@
+// enum variants can carry payloads. probe matches on a value;
+// each diverge arm binds the payload.
+enum Shape {
+    Circle(int)
+    Rect(int, int)
+    Dot
+}
+
+pulse area(s: Shape) -> int {
+    probe s {
+        diverge Shape.Circle(r) -> { return 3 * r * r }
+        diverge Shape.Rect(w, h) -> { return w * h }
+        diverge Shape.Dot -> { return 0 }
+    }
+    return 0
+}
+
+pulse main() {
+    beam f"circle area ~ {area(Shape.Circle(2))}"
+    beam f"rect area = {area(Shape.Rect(3, 4))}"
+    beam f"dot area = {area(Shape.Dot)}"
+    probe Shape.Circle(5) {
+        diverge Shape.Circle(r) -> beam f"a circle of radius {r}"
+        diverge Shape.Rect(w, h) -> beam f"a {w}x{h} rectangle"
+        diverge Shape.Dot -> beam "just a dot"
+    }
+}
