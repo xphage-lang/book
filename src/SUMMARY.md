@@ -20,4 +20,5 @@
 - [The Standard Library](ch15-stdlib.md)
 - [Backends and Toolchains](ch16-backends.md)
 - [More Language Features](ch17-more-features.md)
+- [Closures and Function Values](ch18-closures.md)
 - [Appendix](appendix.md)
