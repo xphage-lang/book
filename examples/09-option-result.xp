@@ -1,0 +1,37 @@
+// Option<T> and Result<T, E> come from the core module.
+// The ? operator propagates Err/None to the caller.
+~link "core"
+
+pulse find_user(id: int) -> Option<str> {
+    if id == 1 { return Option.Some("Ada") }
+    return Option.None
+}
+
+pulse divide(a: int, b: int) -> Result<int, str> {
+    if b == 0 { return Result.Err("division by zero") }
+    return Result.Ok(a / b)
+}
+
+pulse divide_twice(a: int, b: int) -> Result<int, str> {
+    atom half = divide(a, b)?
+    return divide(half, b)
+}
+
+pulse show_result(r: Result<int, str>) {
+    probe r {
+        diverge Result.Ok(v) -> beam f"ok: {v}"
+        diverge Result.Err(e) -> beam f"error: {e}"
+    }
+}
+
+pulse main() {
+    probe find_user(1) {
+        diverge Option.Some(name) -> beam f"found {name}"
+        diverge Option.None -> beam "not found"
+    }
+    beam f"user 9 or guest: {option_unwrap_or(find_user(9), \"guest\")}"
+    show_result(divide(10, 2))
+    show_result(divide(1, 0))
+    show_result(divide_twice(100, 5))
+    show_result(divide_twice(100, 0))
+}
