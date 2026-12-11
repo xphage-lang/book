@@ -1,0 +1,8 @@
+// Hello, XPhage: beam prints a line; f"..." interpolates expressions.
+pulse main() {
+    beam "Hello, XPhage!"
+    atom name = "Nahid"
+    atom year = 2026
+    beam f"Welcome, {name} — it is {year}."
+    beam f"2 + 3 = {2 + 3}"
+}
