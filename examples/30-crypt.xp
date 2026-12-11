@@ -1,0 +1,15 @@
+~link "crypt"
+
+pulse main() {
+    beam hash_sha256("abc")
+    beam base64_encode("hello")
+    beam base64_decode("aGVsbG8=")
+    atom key = aes_generate_key()
+    atom iv = aes_generate_iv()
+    atom sealed = aes_encrypt("secret message", key, iv)
+    beam aes_decrypt(sealed, key, iv)
+    atom keys = ed25519_generate()
+    atom sig = ed25519_sign("release notes", keys.private_hex)
+    beam ed25519_verify("release notes", sig, keys.public_hex)
+    beam ed25519_verify("tampered", sig, keys.public_hex)
+}
