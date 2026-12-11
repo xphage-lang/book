@@ -1,0 +1,39 @@
+pulse apply(f: pulse(int) -> int, x: int) -> int { return f(x) }
+
+pulse make_adder(n: int) -> pulse(int) -> int {
+    return |x: int| x + n
+}
+
+pulse map_ints(v: Vec<int>, f: pulse(int) -> int) -> Vec<int> {
+    shadow out: Vec<int> = spawn Vec<int> { }
+    for x in v {
+        out.push(f(x))
+    }
+    return out
+}
+
+pulse main() {
+    atom double_it = |x: int| x * 2
+    beam double_it(21)
+    beam apply(double_it, 10)
+    atom add5 = make_adder(5)
+    beam add5(37)
+    shadow base = 10
+    atom add_base = |x: int| x + base
+    base = 99
+    beam add_base(1)
+    shadow c = 0
+    atom inc = || -> int {
+        c += 1
+        return c
+    }
+    beam inc()
+    beam inc()
+    beam c
+    shadow v: Vec<int> = spawn Vec<int> { }
+    v.push(1)
+    v.push(2)
+    v.push(3)
+    atom squared = map_ints(v, |x| x * x)
+    beam squared.get(0) + squared.get(1) + squared.get(2)
+}
