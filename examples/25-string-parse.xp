@@ -1,0 +1,12 @@
+~link "string"
+pulse main() {
+    probe str_parse_int("42") {
+        diverge Result.Ok(n) -> beam f"parsed int {n + 1}"
+        diverge Result.Err(e) -> beam "parse failed"
+    }
+    probe str_parse_int("abc") {
+        diverge Result.Ok(n) -> beam "unexpected"
+        diverge Result.Err(e) -> beam "invalid int rejected"
+    }
+    beam f"starts: {str_starts_with(\"xphage\", \"xp\")}, ends: {str_ends_with(\"xphage\", \"ge\")}"
+}
