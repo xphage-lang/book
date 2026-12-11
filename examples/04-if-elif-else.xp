@@ -1,0 +1,23 @@
+pulse grade(score: int) -> str {
+    if score >= 90 {
+        return "A"
+    } elif score >= 80 {
+        return "B"
+    } elif score >= 70 {
+        return "C"
+    } else {
+        return "F"
+    }
+}
+
+pulse main() {
+    beam f"95 -> {grade(95)}"
+    beam f"85 -> {grade(85)}"
+    beam f"75 -> {grade(75)}"
+    beam f"40 -> {grade(40)}"
+    atom sunny = true
+    atom warm = false
+    if sunny && !warm {
+        beam "sunny but not warm"
+    }
+}
