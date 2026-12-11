@@ -1,0 +1,13 @@
+~link "math"
+pulse main() {
+    shadow rng = rng_new(42)
+    beam f"roll: {rng_int(rng, 1, 6)} {rng_int(rng, 1, 6)}"
+    shadow values: Vec<float> = spawn Vec<float> { }
+    values.push(10.0)
+    values.push(20.0)
+    values.push(30.0)
+    probe stat_mean(values) {
+        diverge Option.Some(m) -> beam f"mean {m}"
+        diverge Option.None -> beam "no values"
+    }
+}
