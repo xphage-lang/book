@@ -1,0 +1,24 @@
+// The io module: fallible calls return Result<_, IoError>.
+// This program writes a file, reads it back, then deletes it.
+~link "io"
+
+pulse main() {
+    atom path = "xphage_book_example.txt"
+    probe io_write(path, "hello from XPhage\n") {
+        diverge Result.Ok(n) -> beam f"wrote {n} bytes"
+        diverge Result.Err(e) -> beam f"write failed, kind {e.kind}"
+    }
+    beam f"exists? {io_exists(path)}"
+    probe io_read(path) {
+        diverge Result.Ok(text) -> beam f"read back: [{str_trim(text)}]"
+        diverge Result.Err(e) -> beam f"read failed, kind {e.kind}"
+    }
+    probe io_read("definitely_missing_zz.txt") {
+        diverge Result.Ok(text) -> beam "unexpected success"
+        diverge Result.Err(e) -> beam f"missing file error kind {e.kind} ({io_error_kind_name(e.kind)})"
+    }
+    probe io_delete(path) {
+        diverge Result.Ok(done) -> beam f"deleted? {done}, exists now? {io_exists(path)}"
+        diverge Result.Err(e) -> beam f"delete failed, kind {e.kind}"
+    }
+}
