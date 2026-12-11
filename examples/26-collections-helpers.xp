@@ -1,0 +1,17 @@
+~link "collections"
+pulse main() {
+    shadow scores: Vec<int> = spawn Vec<int> { }
+    scores.push(95)
+    scores.push(80)
+    scores.push(95)
+    atom sorted = vec_sorted(scores)
+    beam f"sorted first {sorted.get(0)} last {sorted.get(2)}"
+    shadow a: Set<str> = spawn Set<str> { }
+    a.add("x")
+    a.add("y")
+    shadow b: Set<str> = spawn Set<str> { }
+    b.add("y")
+    b.add("z")
+    atom both = set_intersect(a, b)
+    beam f"intersect len {both.len()} has y {both.has(\"y\")}"
+}
