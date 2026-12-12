@@ -93,8 +93,7 @@ signature, before the body exists.
 
 ## The checker enforces it
 
-Since v0.1.1 the compiler checks the model, and teaches when it
-objects:
+The compiler checks the model, and teaches when it objects:
 
 ```xphage
 {{#include ../examples/31-ownership-move.xp}}
