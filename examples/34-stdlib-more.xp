@@ -1,0 +1,24 @@
+~link "collections"
+~link "csv"
+~link "string"
+pulse main() {
+    shadow scores: Vec<int> = spawn Vec<int> { }
+    scores.push(95)
+    scores.push(80)
+    scores.push(100)
+    atom doubled: Vec<int> = vec_map(scores, |x: int| -> int { return x * 2 })
+    atom passing = vec_filter(scores, |x| x >= 90)
+    atom total = vec_fold(scores, 0, |acc, x| acc + x)
+    beam f"doubled first {doubled.get(0)} passing {passing.len()} total {total}"
+    atom parsed = csv_parse("name,score\nnahid,95\naeon,100\n")
+    probe parsed {
+        diverge Result.Ok(rows) -> beam f"csv rows {rows.len()} winner {rows.get(2).get(0)}"
+        diverge Result.Err(e) -> beam e
+    }
+    beam str_url_encode("hello world!")
+    atom decoded = str_url_decode("hello%20world%21")
+    probe decoded {
+        diverge Result.Ok(text) -> beam text
+        diverge Result.Err(e) -> beam e
+    }
+}
