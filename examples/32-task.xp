@@ -1,0 +1,58 @@
+~link "task"
+
+pulse square(x: int) -> int { return x * x }
+
+pulse main() -> int {
+    // One task: spawn a closure, join for its result.
+    atom h = task_spawn(|| -> int { return 42 })
+    beam task_join(h)
+
+    // Captures are snapshots, exactly as in Chapter 18.
+    shadow base = 10
+    atom h2 = task_spawn(|| -> int { return base + 1 })
+    base = 99
+    beam task_join(h2)
+
+    // A bounded channel: the producer blocks when it is full,
+    // the consumer drains until close reports Option.None.
+    atom ch = task_channel(2)
+    atom prod = task_spawn(|| -> int {
+        shadow i = 1
+        while i <= 5 { task_send(ch, i * i)  i += 1 }
+        task_close(ch)
+        return 0
+    })
+    shadow sum = 0
+    shadow done = false
+    while !done {
+        probe task_recv(ch) {
+            diverge Option.Some(v) -> { sum += v }
+            diverge Option.None -> { done = true }
+        }
+    }
+    beam sum
+    task_join(prod)
+
+    // An atomic counter shared by four tasks: exact total.
+    atom counter = task_atomic(0)
+    shadow handles: Vec<int> = spawn Vec<int> {}
+    shadow t = 0
+    while t < 4 {
+        handles.push(task_spawn(|| -> int {
+            shadow i = 0
+            while i < 1000 { task_atomic_add(counter, 1)  i += 1 }
+            return 0
+        }))
+        t += 1
+    }
+    shadow j = 0
+    while j < handles.len() { task_join(handles.get(j))  j += 1 }
+    beam task_atomic_get(counter)
+
+    // Parallel map, results in input order.
+    shadow inputs: Vec<int> = spawn Vec<int> {}
+    inputs.push(1)  inputs.push(2)  inputs.push(3)  inputs.push(4)
+    atom squares = task_map_int(inputs, square)
+    beam squares.get(0) + squares.get(1) + squares.get(2) + squares.get(3)
+    return 0
+}
