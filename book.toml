@@ -5,6 +5,7 @@ language = "en"
 src = "src"
 
 [output.html]
+no-section-label = true
 git-repository-url = "https://github.com/xphage-lang/book"
 edit-url-template = "https://github.com/xphage-lang/book/edit/main/{path}"
 default-theme = "navy"
@@ -13,3 +14,24 @@ preferred-dark-theme = "navy"
 [output.html.search]
 enable = true
 
+[output.html.redirect]
+"/ch01-getting-started.html" = "getting-started.html"
+"/ch02-project-score-tracker.html" = "project-score-tracker.html"
+"/ch03-common-concepts.html" = "common-concepts.html"
+"/ch04-ownership.html" = "ownership.html"
+"/ch05-forge.html" = "forges.html"
+"/ch06-nexus.html" = "nexuses.html"
+"/ch07-enums-probe.html" = "enums-and-probe.html"
+"/ch08-packages-modules.html" = "packages-and-modules.html"
+"/ch09-collections.html" = "collections.html"
+"/ch10-error-handling.html" = "error-handling.html"
+"/ch11-generics.html" = "generics.html"
+"/ch12-testing.html" = "testing.html"
+"/ch13-io-project.html" = "io-project.html"
+"/ch14-xpm-spore.html" = "xpm-and-spore.html"
+"/ch15-stdlib.html" = "standard-library.html"
+"/ch16-backends.html" = "backends-and-toolchains.html"
+"/ch17-more-features.html" = "more-language-features.html"
+"/ch18-closures.html" = "closures.html"
+"/ch19-concurrency.html" = "concurrency.html"
+"/ch20-graphics.html" = "graphics.html"

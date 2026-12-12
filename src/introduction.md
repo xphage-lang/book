@@ -8,7 +8,7 @@ Most languages force a choice: easy to learn *or* fast *or* safe. XPhage refuses
 
 ## The philosophy
 
-**Ownership without the pain.** Memory safety in XPhage comes from value semantics by default and explicit borrowing at function boundaries — `own`, `ref`, `mut_ref` in the signature tell the whole story. The direction is Rust-inspired but deliberately simpler: the compiler teaches rather than blocks, and the learning curve stays medium while ownership and diagnostics are raised toward Rust level release by release. Chapter 4 explains the model as it stands today.
+**Ownership without the pain.** Memory safety in XPhage comes from value semantics by default and explicit borrowing at function boundaries — `own`, `ref`, `mut_ref` in the signature tell the whole story. The direction is Rust-inspired but deliberately simpler: the compiler teaches rather than blocks, and the learning curve stays medium while ownership and diagnostics are raised toward Rust level release by release. *Understanding Ownership* explains the model as it stands today.
 
 **Two architectures, intentionally.** XPhage has a beginner on-ramp and a structure for growth, and neither is an afterthought:
 
@@ -27,7 +27,7 @@ Most languages force a choice: easy to learn *or* fast *or* safe. XPhage refuses
 
 ## How this book is organised
 
-Concept chapters alternate with project chapters. You will install the toolchain, write your first program, learn the core concepts, then build a real command-line tool with the official packages.
+The book is organised in parts, and each chapter is divided into topic sub-chapters you can read in order or dip into as a reference. **First Steps** installs the toolchain and builds a first project. **Language Fundamentals** covers concepts, ownership, forges, nexuses and enums. **Structuring Programs** covers packages, collections, errors and generics. **Building Real Programs** covers tests, a command-line project, XPM and Spore, and the standard library. **Advanced XPhage** covers backends, closures, concurrency and graphics, and the **Reference** appendix collects keywords, operators and tools.
 
 ## The shape of XPhage
 

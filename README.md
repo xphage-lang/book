@@ -19,5 +19,7 @@ XPHAGE_HOME=/path/to/XPhage ./scripts/test-examples.sh
 
 ## Contributing
 
-Book updates land with the compiler change they describe. New language
-features get a chapter update and a tested example in the same change.
+The book is organised in parts, with chapters divided into topic
+sub-chapters (see `src/SUMMARY.md`). Book updates land with the compiler
+change they describe. New language features get a chapter update and a
+tested example in the same change.
