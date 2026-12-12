@@ -5,7 +5,6 @@ language = "en"
 src = "src"
 
 [output.html]
-no-section-label = true
 git-repository-url = "https://github.com/xphage-lang/book"
 edit-url-template = "https://github.com/xphage-lang/book/edit/main/{path}"
 default-theme = "navy"
