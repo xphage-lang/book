@@ -21,4 +21,6 @@
 - [Backends and Toolchains](ch16-backends.md)
 - [More Language Features](ch17-more-features.md)
 - [Closures and Function Values](ch18-closures.md)
+- [Concurrency: Tasks on OS Threads](ch19-concurrency.md)
+- [Graphics: Windows and Drawing with `gfx`](ch20-graphics.md)
 - [Appendix](appendix.md)
