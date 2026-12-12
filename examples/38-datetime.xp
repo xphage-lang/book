@@ -1,0 +1,18 @@
+~link "datetime"
+pulse main() {
+    atom parsed = datetime_parse_iso8601("2024-04-05T12:34:56.789+06:00")
+    probe parsed {
+        diverge Result.Ok(dt) -> {
+            beam datetime_format_iso8601(dt)
+            beam f"{datetime_weekday_name(dt)} day {datetime_day_of_year(dt)} of the year"
+            atom later = datetime_add_days(dt, 30)
+            beam datetime_format_iso8601(later)
+            beam duration_format(datetime_diff(later, dt))
+            probe datetime_format(dt, "%A %d %B %Y") {
+                diverge Result.Ok(text) -> beam text
+                diverge Result.Err(e) -> beam e
+            }
+        }
+        diverge Result.Err(e) -> beam e
+    }
+}

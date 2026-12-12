@@ -95,6 +95,8 @@
   - [JSON](standard-library/json.md)
   - [Collection helpers](standard-library/collection-helpers.md)
   - [CSV and text encoding](standard-library/csv-and-text-encoding.md)
+  - [Regular expressions](standard-library/regex.md)
+  - [Dates and times](standard-library/datetime.md)
   - [Networking](standard-library/networking.md)
   - [Cryptography](standard-library/cryptography.md)
   - [Core](standard-library/core.md)
@@ -124,6 +126,7 @@
   - [Sharing state](concurrency/sharing-state.md)
   - [What is guaranteed, and what is not](concurrency/what-is-guaranteed-and-what-is-not.md)
   - [Task utilities](concurrency/task-utilities.md)
+  - [Echoes](concurrency/echoes.md)
 
 - [Graphics: Windows and Drawing with `gfx`](graphics.md)
   - [Basic 3D](graphics/basic-3d.md)

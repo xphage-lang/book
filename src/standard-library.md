@@ -12,6 +12,8 @@ In this chapter:
 - [JSON](standard-library/json.md)
 - [Collection helpers](standard-library/collection-helpers.md)
 - [CSV and text encoding](standard-library/csv-and-text-encoding.md)
+- [Regular expressions](standard-library/regex.md)
+- [Dates and times](standard-library/datetime.md)
 - [Networking](standard-library/networking.md)
 - [Cryptography](standard-library/cryptography.md)
 - [Core](standard-library/core.md)
