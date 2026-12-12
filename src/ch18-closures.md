@@ -1,6 +1,6 @@
 # Closures and Function Values
 
-A pulse is a value. Since v0.1.1 you can bind one to a name, pass
+A pulse is a value. You can bind one to a name, pass
 it to another pulse, return it, and store it — and you can write
 one inline as a *closure*:
 
