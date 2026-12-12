@@ -4,7 +4,7 @@
 
 > **Medium learning curve. Rust-level performance ambition. No compromise on memory safety.**
 
-Most languages force a choice: easy to learn *or* fast *or* safe. XPhage refuses that trade. It is designed so a beginner can write a working program on day one, and the same language carries that program to a native binary on Linux, macOS and Windows, on x86_64 and ARM64.
+Most languages force a choice: easy to learn *or* fast *or* safe. XPhage refuses that trade. It is designed so a beginner can write a working program on day one, and the same language carries that program to a native binary on Linux (x86_64 and ARM64), macOS (arm64) and Windows (x86_64 and ARM64).
 
 ## The philosophy
 
