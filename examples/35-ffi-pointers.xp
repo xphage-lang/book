@@ -1,0 +1,18 @@
+extern "C" {
+    pulse malloc(n: usize) -> *mut void
+    pulse free(p: *mut void) -> void
+    pulse memset(p: *mut void, v: i32, n: usize) -> *mut void
+    pulse memcmp(a: *const void, b: *const void, n: usize) -> i32
+}
+pulse main() {
+    atom p = malloc(16)
+    memset(p, 65, 4)
+    atom q = malloc(16)
+    memset(q, 65, 4)
+    beam memcmp(p, q, 4)
+    shadow local = 2718
+    atom lp: *mut int = &local
+    beam *lp
+    free(p)
+    free(q)
+}
