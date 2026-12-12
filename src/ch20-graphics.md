@@ -76,16 +76,13 @@ For wireframe-style 3D over the 2D renderer,
 in plain XPhage — project your vertices, connect them with
 `gfx_line`.
 
-## The honest limits
+## Installing SDL2
 
-This is a basic drawing binding, not a game engine and not
-Fusion UI (the `.xui` GPU framework is still roadmap). One window
-at a time, called from the main task (SDL's requirement). No text
-rendering, image loading or audio yet; the 3D side has no
-matrices, camera, shaders or textures — immediate-mode colored
-triangles only. Installing SDL2: `libsdl2-2.0-0` on
-Debian/Ubuntu, `brew install sdl2` on macOS, `SDL2.dll` next to
-the program on Windows.
+Graphics calls run on the main task, one window at a time —
+SDL's own model. Install SDL2 with `libsdl2-2.0-0` on
+Debian/Ubuntu, `brew install sdl2` on macOS, or place
+`SDL2.dll` next to the program on Windows; `gfx_available()` and
+`gfx_last_error()` tell you at runtime whether it was found.
 
 ## Vulkan
 
@@ -117,5 +114,4 @@ pulse main() {
 `gfx_vk_compute_mul` multiplies every element of the buffer
 on-device with an embedded SPIR-V compute shader (software Vulkan
 such as lavapipe or SwiftShader counts — no GPU required to try
-it). There is no Vulkan swapchain/rendering or custom-shader
-support yet; that is stated plainly rather than stubbed.
+it).

@@ -1,19 +1,14 @@
 # Understanding Ownership
 
 Ownership is XPhage's most distinctive feature, and for many programmers it
-is the hardest idea to get used to. This chapter explains the model as it
-stands today: what the rules are, how to read them in a signature, and where
-the design is heading.
+is the hardest idea to get used to. This chapter explains the model: what
+the rules are, and how to read them in a signature.
 
 XPhage is built on **ownership without the pain**: value semantics by
 default, explicit borrowing at function boundaries, and a compiler that
-teaches rather than blocks. The direction is stated plainly — ownership and
-diagnostics are being raised to Rust level or close, release by release,
-while the learning curve stays medium. Ease of learning is a design
-constraint, not a trade-off to sacrifice, and neither ownership nor
-diagnostics should be described as Rust-level until that work is done. What
-follows is the honest current state, and it is already enough to write
-clear, safe programs.
+teaches rather than blocks — Rust-inspired safety with a medium learning
+curve. The model in this chapter is the one the compiler checks today, and
+it is enough to write clear, safe programs.
 
 ## Value semantics by default
 

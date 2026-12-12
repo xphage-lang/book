@@ -25,13 +25,14 @@ language, not to whichever backend happened to compile it.
 - **XIL native** is XIL's own native codegen: the IR
   lowers directly to an x86_64 ELF object — no LLVM, no generated
   C++ — and links against the runtime. LLVM is optional, not
-  mandatory. Today it runs on x86_64 Linux and covers scalars,
+  mandatory. It runs on x86_64 Linux and covers scalars,
   strings, control flow, calls, closures over scalar captures,
-  `probe` patterns and more; a construct it does not support yet
-  (collections and forge/enum values, for example) is a hard
-  error naming the construct, never a silent switch to another
-  backend. For those programs, `--backend=xil` or
-  `--backend=llvm` is the path.
+  `probe` patterns and more. Programs that use the full language
+  surface — collections, forge/enum values, the whole standard
+  library — compile with `--backend=xil` or `--backend=llvm`;
+  XIL native names any construct outside its coverage with a
+  clear error, so you always know which backend a program
+  needs.
 
 ```sh
 xphage main.xp

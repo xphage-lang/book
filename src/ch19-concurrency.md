@@ -16,14 +16,14 @@ thread — pthread on POSIX, Win32 threads on Windows:
 30
 ```
 
-This is **threads, not async/await**. There is no event loop, no
-futures and no cancellation: a task is a thread running your
-closure, and a blocking call — receiving on an empty channel,
-reading a socket, sleeping — blocks that task's thread and no
-other. That makes tasks the right tool for CPU-parallel work and
-for serving several blocking connections at once: accept in the
-main task, `task_spawn` one task per connection, and each
-connection's blocking reads block only its own task.
+A task is a thread running your closure, and a blocking call —
+receiving on an empty channel, reading a socket, sleeping —
+blocks that task's thread and no other. That makes tasks the
+right tool for CPU-parallel work and for serving several
+connections at once: accept in the main task, `task_spawn` one
+task per connection (or use `http_server_serve_concurrent` from
+the `net` module), and each connection's blocking reads block
+only its own task.
 
 ## Spawn and join
 
@@ -44,7 +44,7 @@ message rather than deadlocking or returning garbage.
 
 ## Sharing state
 
-Three honest ways, all carrying `int` (send an index or handle
+Three ways, all carrying `int` (send an index or handle
 for anything larger, or capture it in the spawn closure):
 
 - **Channels** — `task_channel(capacity)` is a bounded queue.
@@ -87,16 +87,12 @@ A panic in any task exits the whole process with status 101;
 there is no per-task unwinding. Return an error code as the join
 result, or send one on a channel.
 
-## The honest limits
+## Task utilities
 
-- No async/await scheduler, futures, cancellation, structured
-  concurrency or async I/O — blocking calls block their task.
-- Channels and atomics carry `int` only in this version.
 - `task_current_id()` is `0` for the main task and unique per
   spawned task; `task_yield()` hints the scheduler; sleeping is
   `os_sleep` from the `os` module and blocks only the caller.
-- The scalar surface (spawn/join/channel/atomic/mutex) also runs
-  on the xil-native backend; `task_recv`'s `Option` and
-  `task_map_int`'s `Vec` need the transpiler, XIL or LLVM
-  backend, and xil-native says so with a hard error naming the
-  construct.
+- The scalar surface (spawn/join/channel/atomic/mutex) runs on
+  every backend, including xil-native; `task_recv`'s `Option`
+  and `task_map_int`'s `Vec` run on the transpiler, XIL and LLVM
+  backends.

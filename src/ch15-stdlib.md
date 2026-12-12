@@ -78,7 +78,12 @@ module adds sorting and set algebra:
 ## Networking
 
 The `net` module provides TCP and UDP sockets, an HTTP client and
-server, and TLS/HTTPS with verification on by default:
+server, and TLS/HTTPS with verification on by default. Payloads
+are binary-safe — embedded NUL bytes round-trip whole — and the
+module also parses and fetches URLs (`url_parse`, `http_get_url`,
+`https_get_url`), follows redirects (`http_request_follow`), and
+serves connections concurrently, one OS task per exchange
+(`http_server_serve_concurrent`, Chapter 19):
 
 ```xphage
 {{#include ../examples/17-net-http.xp}}
@@ -125,9 +130,6 @@ The `core` module provides `Option`, `Result`, ordering helpers,
 `Default`/`Clone`/`Display`/`Debug` nexuses, checked numeric helpers
 and `fmt_*` formatting — the vocabulary the rest of the library speaks.
 
-Two more working modules have chapters of their own: `task`
-(OS-thread concurrency — Chapter 19) and `gfx` (windows, drawing
-and Vulkan enumeration/compute — Chapter 20). And two names are
-honest placeholders: `ai` and `solver` are declared-only roadmap
-modules — linking them resolves, calling them is a compile-time
-error, and nothing in this book pretends otherwise.
+Two more modules have chapters of their own: `task` (OS-thread
+concurrency — Chapter 19) and `gfx` (windows, drawing and Vulkan
+enumeration/compute — Chapter 20).
