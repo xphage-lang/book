@@ -22,7 +22,7 @@ language, not to whichever backend happened to compile it.
   provides.
 - **XIL** is XPhage's own intermediate representation, generating
   C++ from that IR.
-- **XIL native** (v0.1.1) is XIL's own native codegen: the IR
+- **XIL native** is XIL's own native codegen: the IR
   lowers directly to an x86_64 ELF object — no LLVM, no generated
   C++ — and links against the runtime. LLVM is optional, not
   mandatory. Today it runs on x86_64 Linux and covers scalars,
