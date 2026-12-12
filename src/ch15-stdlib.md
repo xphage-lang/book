@@ -124,3 +124,10 @@ interoperability only — not for security.
 The `core` module provides `Option`, `Result`, ordering helpers,
 `Default`/`Clone`/`Display`/`Debug` nexuses, checked numeric helpers
 and `fmt_*` formatting — the vocabulary the rest of the library speaks.
+
+Two more working modules have chapters of their own: `task`
+(OS-thread concurrency — Chapter 19) and `gfx` (windows, drawing
+and Vulkan enumeration/compute — Chapter 20). And two names are
+honest placeholders: `ai` and `solver` are declared-only roadmap
+modules — linking them resolves, calling them is a compile-time
+error, and nothing in this book pretends otherwise.
