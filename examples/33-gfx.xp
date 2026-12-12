@@ -1,0 +1,25 @@
+~link "gfx"
+~link "os"
+
+pulse main() -> int {
+    // Headless-safe: SDL's dummy driver needs no display.
+    // Remove this line to open a real window.
+    os_env_set("SDL_VIDEODRIVER", "dummy")
+    if !gfx_available() {
+        beam gfx_last_error()
+        return 0
+    }
+    if gfx_open("hello gfx", 320, 240) {
+        gfx_clear(gfx_color(20, 20, 40, 255))
+        gfx_rect(10, 10, 100, 50, gfx_red)
+        gfx_circle(200, 100, 30, gfx_color(0, 255, 0, 255))
+        gfx_line(0, 200, 319, 200, gfx_white)
+        gfx_present()
+        beam gfx_read_pixel(20, 20) == gfx_red
+        beam gfx_read_pixel(200, 100) == gfx_color(0, 255, 0, 255)
+        gfx_close()
+    } else {
+        beam gfx_last_error()
+    }
+    return 0
+}
