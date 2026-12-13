@@ -1,0 +1,17 @@
+const MAX_SCORE: int = 100
+const PASS_MARK: int = 50
+const PI: float = 3.14159
+const DEBUG: bool = false
+
+global APP_NAME = "Score Tracker"
+
+pulse grade(score: int) -> str {
+    if score >= PASS_MARK { return "pass" }
+    return "retry"
+}
+
+pulse main() {
+    beam APP_NAME
+    beam f"max={MAX_SCORE} pi={PI} debug={DEBUG}"
+    beam grade(72)
+}
