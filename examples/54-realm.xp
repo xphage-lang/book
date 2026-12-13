@@ -1,0 +1,31 @@
+realm Geometry {
+    const PI: float = 3.14159
+
+    pulse circle_area(r: float) -> float {
+        return PI * r * r
+    }
+
+    pulse circumference(r: float) -> float {
+        return 2.0 * PI * r
+    }
+}
+
+realm App {
+    realm Models {
+        forge User { name: str = ""   score: int = 0 }
+    }
+
+    pulse rank(score: int) -> str {
+        if score >= 100 { return "champion" }
+        return "player"
+    }
+}
+
+use Geometry::circle_area
+
+pulse main() {
+    beam f"area={circle_area(2.0)}"
+    beam f"circumference={Geometry::circumference(2.0)}"
+    atom u = spawn App::Models::User { name: "Nahid"   score: 150 }
+    beam f"{u.name} is a {App::rank(u.score)}"
+}
