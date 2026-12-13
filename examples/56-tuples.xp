@@ -1,0 +1,13 @@
+pulse divmod(a: int, b: int) -> (int, int) {
+    return (a / b, a % b)
+}
+
+pulse main() {
+    atom r = divmod(17, 5)
+    beam f"quotient={r.0} remainder={r.1}"
+
+    atom entry: (int, str, bool) = (1, "one", true)
+    beam entry.0
+    beam entry.1
+    beam entry.2
+}
