@@ -1,0 +1,25 @@
+// Searching, slicing, padding, parsing and encoding with `string`.
+~link "string"
+
+pulse main() {
+    atom text = "the quick brown fox"
+    beam f"find fox at {str_find(text, \"fox\")}, count o: {str_count(text, \"o\")}"
+    beam f"starts/ends: {str_starts_with(text, \"the\")} {str_ends_with(text, \"fox\")}"
+    beam f"slice: [{str_slice(text, 4, 9)}] left: [{str_left(text, 3)}]"
+    probe str_split_once("name=nahid", "=") {
+        diverge Option.Some(pair) -> beam f"key {pair.0} value {pair.1}"
+        diverge Option.None -> beam "no separator"
+    }
+    probe str_strip_prefix("v0.1.2", "v") {
+        diverge Option.Some(rest) -> beam f"version {rest}"
+        diverge Option.None -> beam "no prefix"
+    }
+    beam f"pad: [{str_pad_left(\"42\", 5, '0')}] [{str_center(\"hi\", 6, '-')}]"
+    beam f"title: {str_title(\"hello xphage world\")}"
+    probe str_parse_int_radix("ff", 16) {
+        diverge Result.Ok(n) -> beam f"ff in hex is {n}, back: {int_to_str_radix(n, 16)}"
+        diverge Result.Err(e) -> beam e
+    }
+    beam f"edit distance kitten/sitting: {str_levenshtein(\"kitten\", \"sitting\")}"
+    beam f"words: {str_split_words(text).len()}, blank? {str_is_blank(\"   \")}"
+}
