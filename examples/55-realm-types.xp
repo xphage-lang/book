@@ -1,0 +1,27 @@
+realm Zoo {
+    forge Lion { name: str = ""   age: int = 0 }
+
+    nexus Speaker {
+        speak() -> str
+    }
+
+    impl Speaker for Lion {
+        speak() -> str { return "roar" }
+    }
+
+    impl Lion {
+        pulse cub(name: str) -> Self {
+            return spawn Self { name: name   age: 1 }
+        }
+    }
+
+    pulse announce(l: Lion) -> str {
+        return f"{l.name} says {l.speak()}"
+    }
+}
+
+pulse main() {
+    atom leo = Zoo::Lion::cub("Leo")
+    beam Zoo::announce(leo)
+    beam leo.age
+}
