@@ -1,0 +1,20 @@
+// Signatures, key agreement and tokens with `crypt`.
+~link "crypt"
+~link "string"
+
+pulse main() {
+    beam f"hmac: {hash_hmac_sha256(\"message\", \"key\")}"
+    atom key = ed25519_generate()
+    atom signature = ed25519_sign("release v0.1.2", key.private_hex)
+    beam f"signature verifies? {ed25519_verify(\"release v0.1.2\", signature, key.public_hex)}"
+    beam f"tampered verifies? {ed25519_verify(\"release v0.1.3\", signature, key.public_hex)}"
+    atom alice = x25519_generate()
+    atom bob = x25519_generate()
+    atom secret_a = x25519_shared_secret(alice.private_hex, bob.public_hex)
+    atom secret_b = x25519_shared_secret(bob.private_hex, alice.public_hex)
+    beam f"shared secrets agree? {secret_a == secret_b}"
+    beam f"hex round-trip: {hex_decode(hex_encode(\"xphage\"))}"
+    beam f"base64url round-trip: {base64_url_decode(base64_url_encode(\"hello?\"))}"
+    beam f"token length: {str_len(crypt_rand_token(16))}"
+    beam f"uuid shape: {str_len(crypt_uuid())} chars"
+}
