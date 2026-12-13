@@ -3,6 +3,10 @@
 | Tool | Purpose |
 |---|---|
 | `xphage` | Compiler (transpiler, LLVM, XIL and XIL native backends; `xphage --explain XPxxxx` explains diagnostics) |
+| `xphage fmt` | Formatter — idempotent, standard-library style, `--check` for CI |
+| `xphage doc` | API documentation from `///` comments, with verified examples |
+| `xphage lsp` | Language server for editors (diagnostics, completion, hover, definition) |
+| VS Code extension | Highlighting, LSP features, formatting and snippets in Visual Studio Code |
 | `xpm` | Package manager and project builder |
 | `xforge` | Toolchain installer and updater |
 | Spore | Decentralised package registry |

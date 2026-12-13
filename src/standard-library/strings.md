@@ -32,7 +32,7 @@ find fox at 16, count o: 2
 starts/ends: true true
 slice: [quick] left: [the]
 key name value nahid
-version 0.1.2
+version 0.1.3
 pad: [00042] [--hi--]
 title: Hello Xphage World
 ff in hex is 255, back: ff

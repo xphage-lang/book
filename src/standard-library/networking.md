@@ -87,6 +87,55 @@ sent 4 bytes
 received ping
 ```
 
+## Keep-alive connections and cookies
+
+Opening a fresh connection per request is wasteful when a client
+talks to one server repeatedly. `http_connect(host, port)` (and
+`https_connect` for TLS) opens a persistent `HttpConnection`;
+`http_connection_get` and `http_connection_request` send requests
+over it, framed by Content-Length or chunked encoding — never by
+waiting for the connection to close — and any bytes that arrive
+early for the next response are buffered, not lost. If the server
+has closed its side, reusing the connection reports a
+`connection_closed` error instead of silently reconnecting, and
+`http_connection_close` ends the connection cleanly. The server
+side answers on a kept-alive connection with
+`http_respond_keep_alive`.
+
+Cookies ride on the same connection. A `CookieJar` stores the
+`Set-Cookie` headers a response carries and sends the matching
+`Cookie` header on later requests, following the RFC 6265
+domain, path, secure and expiry rules. The pieces are public for
+programs that manage cookies themselves: `cookie_jar_new`,
+`cookie_parse`, `cookie_jar_store`, `cookie_header` and
+`cookie_jar_len`, plus `http_set_cookie_header` on the server
+side.
+
+## WebSocket
+
+`net` speaks WebSocket (RFC 6455) as client and server.
+`ws_connect(host, port, path)` opens a connection — `wss_connect`
+adds TLS — and `ws_server_accept` upgrades an HTTP server
+connection, handing back the request path and the connection.
+`ws_send_text` and `ws_send_binary` send messages, `ws_recv`
+receives them (fragmented messages are reassembled, a ping is
+answered with a pong automatically), `ws_ping` probes the peer,
+and `ws_close` performs the close handshake. Protocol violations
+— unmasked client frames, masked server frames, bad opcodes,
+oversized control frames — arrive as errors, never as corrupt
+messages. Messages up to 64 MiB are supported.
+
+```xphage
+{{#include ../../examples/51-net-websocket.xp}}
+```
+
+```text
+echo: hello
+server saw opcode 8
+```
+
+Opcode 8 is the close frame the client sent with `ws_close`.
+
 ## TLS and HTTPS
 
 TLS is provided by OpenSSL, loaded at runtime; `tls_available`
@@ -113,4 +162,6 @@ pulses. On top of that sit the HTTPS forms of the client and server:
 | HTTP client | `http_get`, `http_request`, `http_request_full`, `http_post`, `http_put`, `http_patch`, `http_delete`, `http_request_follow`, `http_get_url`, `url_parse`, `http_header`, `http_status_text`, `http_url_decode` |
 | HTTP server | `http_server_listen`, `http_server_port`, `http_server_accept`, `http_server_close`, `http_server_serve_concurrent`, `http_respond`, `http_respond_text`, `http_respond_json`, `http_query_param`, `http_request_header` |
 | HTTP messages | `http_build_request`, `http_parse_request`, `http_read_request`, `http_write_request`, `http_write_request_full`, `http_parse_response`, `http_read_response` |
+| Keep-alive and cookies | `http_connect`, `https_connect`, `https_connect_ca`, `http_connection_get`, `http_connection_request`, `http_connection_close`, `http_respond_keep_alive`, `cookie_jar_new`, `cookie_parse`, `cookie_jar_store`, `cookie_header`, `cookie_jar_len`, `http_set_cookie_header` |
+| WebSocket | `ws_connect`, `wss_connect`, `wss_connect_ca`, `ws_server_accept`, `wss_server_accept`, `ws_send_text`, `ws_send_binary`, `ws_ping`, `ws_recv`, `ws_close`, `ws_is_closed` |
 | TLS and HTTPS | `tls_available`, `tls_connect`, `tls_connect_ca`, `tls_connect_insecure`, `tls_accept`, `tls_read`, `tls_write`, `tls_write_all`, `tls_close`, `https_get`, `https_post`, `https_request_full`, `https_request_ca`, `https_request_insecure`, `https_get_url`, `https_server_accept`, `https_read_request`, `https_respond`, `https_respond_text`, `https_respond_json` |

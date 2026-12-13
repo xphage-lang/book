@@ -5,8 +5,8 @@
 pulse main() {
     beam f"hmac: {hash_hmac_sha256(\"message\", \"key\")}"
     atom key = ed25519_generate()
-    atom signature = ed25519_sign("release v0.1.2", key.private_hex)
-    beam f"signature verifies? {ed25519_verify(\"release v0.1.2\", signature, key.public_hex)}"
+    atom signature = ed25519_sign("release v0.1.3", key.private_hex)
+    beam f"signature verifies? {ed25519_verify(\"release v0.1.3\", signature, key.public_hex)}"
     beam f"tampered verifies? {ed25519_verify(\"release v0.1.3\", signature, key.public_hex)}"
     atom alice = x25519_generate()
     atom bob = x25519_generate()

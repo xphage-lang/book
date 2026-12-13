@@ -20,7 +20,7 @@ pulse main() {
             }
             beam f"has live? {json_has(value, \"live\")}"
             atom base = json_object_empty()
-            atom version = json_string("0.1.2")
+            atom version = json_string("0.1.3")
             shadow extra = json_object_empty()
             probe json_set(base, "version", version) {
                 diverge Option.Some(obj) -> extra = obj

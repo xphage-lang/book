@@ -62,7 +62,7 @@ checksum with confidence.
 kind object, keys 2
 first user nahid
 has live? true
-{"live":true,"users":[{"name":"nahid","score":95}],"version":"0.1.2"}
+{"live":true,"users":[{"name":"nahid","score":95}],"version":"0.1.3"}
 bad json reported at byte 1
 ```
 

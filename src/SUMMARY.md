@@ -133,6 +133,12 @@
   - [Installing SDL2](graphics/installing-sdl2.md)
   - [Vulkan](graphics/vulkan.md)
 
+- [Tooling: Formatter, Documentation and Language Server](tooling.md)
+  - [Formatting with `xphage fmt`](tooling/formatting.md)
+  - [Documentation with `xphage doc`](tooling/documentation.md)
+  - [The language server](tooling/language-server.md)
+  - [Editor support: the VS Code extension](tooling/vs-code-extension.md)
+
 # Reference
 
 - [Appendix](appendix.md)

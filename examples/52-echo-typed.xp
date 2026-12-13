@@ -1,0 +1,14 @@
+// Typed Echoes: str, float and bool results echo back from a task.
+~link "task"
+
+pulse main() {
+    atom greeting = echo_str_spawn(|| -> str { return "from silicon" })
+    atom ratio = echo_float_spawn(|| -> float { return 3.5 })
+    atom ready = echo_bool_spawn(|| -> bool { return true })
+    beam echo_str_wait(greeting)
+    beam echo_float_wait(ratio)
+    beam echo_bool_wait(ready)
+    echo_str_free(greeting)
+    echo_float_free(ratio)
+    echo_bool_free(ready)
+}

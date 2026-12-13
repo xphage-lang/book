@@ -1,0 +1,47 @@
+// WebSocket echo over loopback: server task + client in one program.
+~link "net"
+~link "task"
+
+pulse main() {
+    probe http_server_listen("127.0.0.1", 0) {
+        diverge Result.Err(e) -> beam e.message
+        diverge Result.Ok(srv) -> {
+            probe http_server_port(srv) {
+                diverge Result.Err(e) -> beam e.message
+                diverge Result.Ok(port) -> {
+                    atom serve = task_spawn(|| -> int {
+                        probe ws_server_accept(srv) {
+                            diverge Result.Ok(ex) -> {
+                                shadow conn = ex.conn
+                                probe ws_recv(conn) {
+                                    diverge Result.Ok(m) -> ws_send_text(conn, f"echo: {m.data}")
+                                    diverge Result.Err(e) -> beam e.message
+                                }
+                                probe ws_recv(conn) {
+                                    diverge Result.Ok(m) -> beam f"server saw opcode {m.opcode}"
+                                    diverge Result.Err(e) -> beam e.message
+                                }
+                            }
+                            diverge Result.Err(e) -> beam e.message
+                        }
+                        return 0
+                    })
+                    probe ws_connect("127.0.0.1", port, "/chat") {
+                        diverge Result.Err(e) -> beam e.message
+                        diverge Result.Ok(c) -> {
+                            shadow conn = c
+                            ws_send_text(conn, "hello")
+                            probe ws_recv(conn) {
+                                diverge Result.Ok(m) -> beam m.data
+                                diverge Result.Err(e) -> beam e.message
+                            }
+                            ws_close(conn, 1000, "bye")
+                        }
+                    }
+                    task_join(serve)
+                    http_server_close(srv)
+                }
+            }
+        }
+    }
+}

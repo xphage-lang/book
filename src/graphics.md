@@ -49,6 +49,33 @@ friends are ready-made. The 2D surface is `gfx_clear`,
 `gfx_key_w` … are named) for input, and `gfx_ticks`/`gfx_delay`
 for frame timing.
 
+## Text, images and audio
+
+`gfx_text(x, y, text, color, scale)` draws text in a built-in
+6×9 bitmap font at integer scales — ASCII printable characters,
+measured with `gfx_text_width` and `gfx_text_height`. It needs
+no font files and works headless, which makes it the right tool
+for HUDs, scores and debug overlays:
+
+```xphage
+{{#include ../examples/53-gfx-text.xp}}
+```
+
+```text
+82
+18
+true
+```
+
+Images load from uncompressed 24/32-bit BMP files:
+`gfx_image_load_bmp` returns a handle, `gfx_image_width` and
+`gfx_image_height` report its size, `gfx_image_draw` blits it at
+a position, and `gfx_image_free` releases it. Audio plays PCM
+8/16-bit WAV through SDL's audio queue: `gfx_audio_load_wav`,
+`gfx_audio_play`, `gfx_audio_playing`, `gfx_audio_stop` and
+`gfx_audio_free`. A handle of `0` means the load failed, with
+`gfx_last_error()` naming why.
+
 In this chapter:
 
 - [Basic 3D](graphics/basic-3d.md)

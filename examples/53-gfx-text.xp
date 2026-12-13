@@ -1,0 +1,23 @@
+// Bitmap-font text with gfx: measure, draw, read a pixel back.
+~link "gfx"
+~link "os"
+
+pulse main() -> int {
+    os_env_set("SDL_VIDEODRIVER", "dummy")
+    beam gfx_text_width("XPhage", 2)
+    beam gfx_text_height(2)
+    if !gfx_available() {
+        beam gfx_last_error()
+        return 0
+    }
+    if gfx_open("text", 320, 120) {
+        gfx_clear(gfx_color(20, 20, 40, 255))
+        gfx_text(10, 10, "XPhage 0.1.3", gfx_white, 2)
+        gfx_present()
+        beam gfx_read_pixel(10, 10) == gfx_color(20, 20, 40, 255)
+        gfx_close()
+    } else {
+        beam gfx_last_error()
+    }
+    return 0
+}
