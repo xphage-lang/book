@@ -1,0 +1,28 @@
+// Records, quoting and writing with `csv`.
+~link "csv"
+
+pulse main() {
+    atom text = "name,note\nnahid,\"hello, world\"\naeon,\"said \"\"hi\"\"\"\n"
+    probe csv_parse_records(text) {
+        diverge Result.Ok(records) -> {
+            beam f"records {records.len()}"
+            beam f"first note: {records.get(0).get(\"note\")}"
+            beam f"second note: {records.get(1).get(\"note\")}"
+        }
+        diverge Result.Err(e) -> beam e
+    }
+    shadow rows: Vec<Vec<str>> = spawn Vec<Vec<str>> { }
+    shadow header: Vec<str> = spawn Vec<str> { }
+    header.push("name")
+    header.push("score")
+    rows.push(header)
+    shadow row: Vec<str> = spawn Vec<str> { }
+    row.push("nahid")
+    row.push("95")
+    rows.push(row)
+    beam csv_stringify(rows)
+    probe csv_parse_delim("a;b;c", ';') {
+        diverge Result.Ok(parsed) -> beam f"semicolon fields {parsed.get(0).len()}"
+        diverge Result.Err(e) -> beam e
+    }
+}
