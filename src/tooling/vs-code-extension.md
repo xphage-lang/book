@@ -12,7 +12,7 @@ brings XPhage into Visual Studio Code:
 
 The extension drives the `xphage` compiler binary rather than
 bundling one, so install the compiler first — with
-[xforge](getting-started/installation.md), for example — and
+[xforge](../getting-started/installation.md), for example — and
 keep it on your `PATH`, or point the `xphage.path` setting at
 the binary. If the binary cannot be found, the extension says so
 clearly and highlighting and snippets keep working.
