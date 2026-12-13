@@ -17,10 +17,9 @@ keep it on your `PATH`, or point the `xphage.path` setting at
 the binary. If the binary cannot be found, the extension says so
 clearly and highlighting and snippets keep working.
 
-The extension is not on the VS Code Marketplace yet. Install it
-from the `.vsix` package — download the `vscode-xphage-vsix`
-artifact from the repository's latest CI run, or build it with
-`npm ci && npm run package` — then run
+Install it from the `.vsix` package on the
+[latest GitHub Release](https://github.com/xphage-lang/vscode-xphage/releases/latest)
+— download `vscode-xphage-0.1.0.vsix` — then run
 `code --install-extension vscode-xphage-0.1.0.vsix`, or use
 **Install from VSIX...** in the Extensions view. The
 [repository README](https://github.com/xphage-lang/vscode-xphage)
