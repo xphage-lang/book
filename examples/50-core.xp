@@ -1,0 +1,27 @@
+// Option/Result combinators, ordering and checked arithmetic.
+~link "core"
+
+pulse main() {
+    atom maybe: Option<int> = Option.Some(21)
+    atom doubled: Option<int> = option_map(maybe, |x: int| -> int { return x * 2 })
+    beam f"mapped {option_unwrap_or(doubled, 0)}"
+    atom chained: Option<int> = option_and_then(maybe, |x: int| -> Option<int> {
+        if x > 0 { return Option.Some(x + 1) }
+        return Option.None
+    })
+    beam f"chained {option_unwrap_or(chained, 0)}"
+    atom parsed: Result<int, str> = Result.Ok(7)
+    atom labelled: Result<str, str> = result_map(parsed, |x: int| -> str { return f"n={x}" })
+    beam f"labelled {result_unwrap_or(labelled, \"none\")}"
+    beam f"cmp_int(2, 3) is less? {ordering_is_less(cmp_int(2, 3))}"
+    beam f"ordering text: {fmt_ordering(cmp_str(\"apple\", \"banana\"))}"
+    probe checked_add_int(9223372036854775807, 1) {
+        diverge Option.Some(n) -> beam f"sum {n}"
+        diverge Option.None -> beam "checked_add_int reported overflow"
+    }
+    probe checked_div_int(10, 0) {
+        diverge Option.Some(n) -> beam f"quotient {n}"
+        diverge Option.None -> beam "checked_div_int reported division by zero"
+    }
+    beam f"pow_int(2, 10) = {pow_int(2, 10)}, clamp {clamp_int(99, 0, 10)}"
+}
