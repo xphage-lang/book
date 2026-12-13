@@ -1,0 +1,14 @@
+~link "string"
+
+pulse shout(s: str) -> str {
+    return str_upper(s)
+}
+
+pulse main() {
+    atom name = "  nahid  "
+    atom cleaned = name |> str_trim |> shout
+    beam cleaned
+    beam f"Hello, {cleaned}! Length: {str_len(cleaned)}"
+    beam f"2 + 3 = {2 + 3}, bigger: {10 > 3}"
+    beam 41 |> |x: int| x + 1
+}
