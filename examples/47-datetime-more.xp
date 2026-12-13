@@ -1,0 +1,27 @@
+// Offsets, arithmetic and validation with `datetime`.
+~link "datetime"
+
+pulse main() {
+    probe datetime_parse_iso8601("2024-04-05T12:34:56+06:00") {
+        diverge Result.Ok(dt) -> {
+            beam f"in UTC: {datetime_format_iso8601(dt)}"
+            probe datetime_format_offset(dt, 360) {
+                diverge Result.Ok(text) -> beam f"at +06:00: {text}"
+                diverge Result.Err(e) -> beam e
+            }
+            atom later = datetime_add_days(dt, 7)
+            beam f"a week later: {datetime_format_iso8601(later)}"
+            atom gap = datetime_diff(later, dt)
+            beam f"gap: {duration_format(gap)} ({duration_total_days(gap)} days)"
+            beam f"fields: {dt.year}-{dt.month}-{dt.day} {datetime_month_name(dt)}"
+        }
+        diverge Result.Err(e) -> beam e
+    }
+    probe datetime_date(2023, 2, 29) {
+        diverge Result.Ok(dt) -> beam "unexpected success"
+        diverge Result.Err(e) -> beam f"2023-02-29 rejected: {e}"
+    }
+    beam f"leap 2024? {datetime_is_leap_year(2024)}, Feb 2024 has {datetime_days_in_month(2024, 2)} days"
+    atom epoch = datetime_from_epoch_seconds(0)
+    beam f"epoch: {datetime_format_iso8601(epoch)} ({datetime_weekday_name(epoch)})"
+}
