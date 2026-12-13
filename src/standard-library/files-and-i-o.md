@@ -63,12 +63,13 @@ segments with the platform separator, `path_basename`,
 
 ## The console
 
-`print` and `println` write to standard output, `eprint` and
-`eprintln` to standard error, and `input(prompt)` shows a prompt and
-reads a line from standard input. For everyday output the `beam`
-statement remains the idiomatic choice; the console pulses earn their
-place when a program needs prompts, progress without newlines, or a
-clean separation between results on stdout and diagnostics on stderr.
+The `beam` statement is the one canonical way to print a line to
+standard output. The console pulses cover the cases `beam` does
+not: `print` writes an exact `str` to standard output with no
+trailing newline, `eprint` writes an exact `str` to standard error
+(add `"\n"` yourself for a line), and `input(prompt)` shows a
+prompt and reads a line from standard input. There is no
+`println`/`eprintln` duplicate.
 
 ## Error kinds
 
@@ -93,6 +94,6 @@ handler covers files, processes and sockets alike.
 |---|---|
 | Files | `io_read`, `io_read_bytes`, `io_write`, `io_write_bytes`, `io_append`, `io_read_lines`, `io_write_lines`, `io_append_line`, `io_copy`, `io_move`, `io_delete`, `io_size` |
 | Directories | `io_exists`, `io_is_file`, `io_is_dir`, `io_mkdir`, `io_mkdir_all`, `io_list_dir`, `io_temp_file`, `io_temp_dir` |
-| Console | `print`, `println`, `eprint`, `eprintln`, `input` |
+| Console | `print`, `eprint`, `input` (line output is the `beam` statement) |
 | Paths | `path_join`, `path_join3`, `path_basename`, `path_dirname`, `path_extension`, `path_stem`, `path_with_extension`, `path_normalize`, `path_is_absolute`, `path_absolute` |
 | Errors | `io_error`, `io_error_kind_name` |
