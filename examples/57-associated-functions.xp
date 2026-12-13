@@ -1,0 +1,27 @@
+forge Counter {
+    n: int = 0
+}
+
+impl Counter {
+    pulse starting_at(n: int) -> Self {
+        return spawn Self { n: n }
+    }
+
+    pulse zero() -> Self {
+        return spawn Self { n: 0 }
+    }
+
+    pulse bumped(self) -> Self {
+        return spawn Self { n: self.n + 1 }
+    }
+
+    pulse value(self) -> int {
+        return self.n
+    }
+}
+
+pulse main() {
+    atom c = Counter::starting_at(40)
+    beam c.bumped().bumped().value()
+    beam Counter::zero().value()
+}
