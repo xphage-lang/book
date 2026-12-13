@@ -1,0 +1,32 @@
+// Statistics, interpolation, bits and vectors with `math`.
+~link "math"
+
+pulse main() {
+    shadow data: Vec<float> = spawn Vec<float> { }
+    data.push(2.0)
+    data.push(4.0)
+    data.push(4.0)
+    data.push(6.0)
+    probe stat_mean(data) {
+        diverge Option.Some(m) -> beam f"mean {m}"
+        diverge Option.None -> beam "no data"
+    }
+    probe stat_median(data) {
+        diverge Option.Some(m) -> beam f"median {m}"
+        diverge Option.None -> beam "no data"
+    }
+    beam f"lerp halfway: {lerp(0.0, 10.0, 0.5)}, smoothstep: {smoothstep(0.0, 1.0, 0.5)}"
+    beam f"map_range: {map_range(25.0, 0.0, 100.0, 0.0, 1.0)}"
+    beam f"bits in 255: {bit_count(255)}, power of two? {is_power_of_two(64)}"
+    beam f"next power of two after 100: {next_power_of_two(100)}"
+    atom a = spawn Vec2 { x: 3.0, y: 4.0 }
+    beam f"vec2 length {vec2_length(a)}, dot with itself {vec2_dot(a, a)}"
+    atom up = spawn Vec3 { x: 0.0, y: 1.0, z: 0.0 }
+    atom right = spawn Vec3 { x: 1.0, y: 0.0, z: 0.0 }
+    atom cross = vec3_cross(right, up)
+    beam f"cross z {cross.z}, hypot(3, 4) {hypot(3.0, 4.0)}"
+    probe math_isqrt(144) {
+        diverge Option.Some(n) -> beam f"isqrt(144) = {n}"
+        diverge Option.None -> beam "negative"
+    }
+}
