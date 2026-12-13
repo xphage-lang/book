@@ -1,0 +1,41 @@
+// Directories, lines and paths with `io`.
+~link "io"
+
+pulse main() {
+    atom dir = "xphage_book_dir"
+    probe io_mkdir_all(dir) {
+        diverge Result.Ok(done) -> beam f"mkdir_all {done}"
+        diverge Result.Err(e) -> beam f"mkdir failed: {e.message}"
+    }
+    atom file = path_join(dir, "notes.txt")
+    shadow lines: Vec<str> = spawn Vec<str> { }
+    lines.push("first")
+    lines.push("second")
+    probe io_write_lines(file, lines) {
+        diverge Result.Ok(n) -> beam f"wrote {n} bytes"
+        diverge Result.Err(e) -> beam e.message
+    }
+    probe io_append_line(file, "third") {
+        diverge Result.Ok(n) -> beam f"appended {n} bytes"
+        diverge Result.Err(e) -> beam e.message
+    }
+    probe io_read_lines(file) {
+        diverge Result.Ok(read) -> beam f"lines {read.len()} last {read.get(2)}"
+        diverge Result.Err(e) -> beam e.message
+    }
+    probe io_list_dir(dir) {
+        diverge Result.Ok(names) -> beam f"entries {names.len()} first {names.get(0)}"
+        diverge Result.Err(e) -> beam e.message
+    }
+    beam f"basename {path_basename(file)} stem {path_stem(file)} ext {path_extension(file)}"
+    beam f"as markdown: {path_with_extension(file, \"md\")}"
+    beam f"is_dir {io_is_dir(dir)} is_file {io_is_file(file)}"
+    probe io_delete(file) {
+        diverge Result.Ok(done) -> beam f"file deleted {done}"
+        diverge Result.Err(e) -> beam e.message
+    }
+    probe io_delete(dir) {
+        diverge Result.Ok(done) -> beam f"dir deleted {done}"
+        diverge Result.Err(e) -> beam e.message
+    }
+}
