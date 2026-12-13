@@ -1,0 +1,36 @@
+// Higher-order helpers, frequency counts and set algebra.
+~link "collections"
+
+pulse main() {
+    shadow scores: Vec<int> = spawn Vec<int> { }
+    scores.push(95)
+    scores.push(80)
+    scores.push(95)
+    scores.push(100)
+    atom freq = freq_of(scores)
+    beam f"95 appears {map_get_or(freq, 95, 0)} times"
+    atom labels: Vec<str> = vec_map(scores, |x: int| -> str { return f"{x} pts" })
+    beam f"first label {labels.get(0)}"
+    atom ranked = vec_sort_by(scores, |a: int, b: int| -> int { return b - a })
+    beam f"best {ranked.get(0)}, worst {ranked.get(3)}"
+    atom parts = vec_partition(scores, |x| x >= 90)
+    beam f"passing {parts.0.len()}, rest {parts.1.len()}"
+    atom unique = vec_unique(scores)
+    beam f"unique scores {unique.len()}"
+    probe vec_binary_search(vec_sorted(scores), 95) {
+        diverge Option.Some(i) -> beam f"95 found at sorted index {i}"
+        diverge Option.None -> beam "not found"
+    }
+    shadow a: Set<str> = spawn Set<str> { }
+    a.add("cli")
+    a.add("json")
+    shadow b: Set<str> = spawn Set<str> { }
+    b.add("json")
+    b.add("http")
+    atom all = set_union(a, b)
+    beam f"union size {all.len()}, cli only in a? {set_diff(a, b).has(\"cli\")}"
+    shadow ages: Map<str, int> = spawn Map<str, int> { }
+    ages.set("nahid", 30)
+    atom doubled_ages: Map<str, int> = map_map_values(ages, |v: int| -> int { return v * 2 })
+    beam f"doubled age {map_get_or(doubled_ages, \"nahid\", 0)}"
+}
