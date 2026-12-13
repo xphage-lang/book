@@ -1,0 +1,22 @@
+pulse main() {
+    atom a = 17
+    atom b = 5
+    beam f"{a} + {b} = {a + b}"
+    beam f"{a} - {b} = {a - b}"
+    beam f"{a} * {b} = {a * b}"
+    beam f"{a} / {b} = {a / b}"
+    beam f"{a} % {b} = {a % b}"
+    beam f"{a} > {b} is {a > b}, {a} == {b} is {a == b}, {a} != {b} is {a != b}"
+    atom sunny = true
+    atom warm = false
+    beam f"sunny && warm = {sunny && warm}"
+    beam f"sunny || warm = {sunny || warm}"
+    beam f"!warm = {!warm}"
+    shadow count = 10
+    count += 5
+    count -= 3
+    count *= 2
+    count /= 4
+    beam f"count = {count}"
+    beam f"precedence: {2 + 3 * 4} vs {(2 + 3) * 4}"
+}
