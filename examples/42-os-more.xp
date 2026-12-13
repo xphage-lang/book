@@ -1,0 +1,22 @@
+// Time, arguments and directories with `os`.
+~link "os"
+
+pulse main() {
+    beam f"args {os_argc()}, pid positive? {os_pid() > 0}"
+    beam f"cpu count positive? {os_cpu_count() > 0}"
+    probe os_home_dir() {
+        diverge Option.Some(home) -> beam f"home set? {str_len(home) > 0}"
+        diverge Option.None -> beam "home set? false"
+    }
+    beam f"temp dir set? {str_len(os_temp_dir()) > 0}"
+    beam f"env has PATH? {os_env_has(\"PATH\")}"
+    atom stamp = os_date_to_timestamp("2024-04-05")
+    probe stamp {
+        diverge Result.Ok(ms) -> beam f"2024-04-05 was a {os_weekday_name(ms)}"
+        diverge Result.Err(e) -> beam e.message
+    }
+    beam f"duration: {os_format_duration_ms(90061000)}"
+    beam f"leap 2024? {os_is_leap_year(2024)}, leap 2023? {os_is_leap_year(2023)}"
+    os_sleep(1)
+    beam "slept 1 ms"
+}
