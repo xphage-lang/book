@@ -17,6 +17,9 @@
 - [Common Programming Concepts](common-concepts.md)
   - [Variables: `atom` and `shadow`](common-concepts/variables-atom-and-shadow.md)
   - [Data types](common-concepts/data-types.md)
+  - [Tuples](common-concepts/tuples.md)
+  - [Operators](common-concepts/operators.md)
+  - [Pipelines and f-strings](common-concepts/pipelines-and-f-strings.md)
   - [Functions: `pulse`](common-concepts/functions-pulse.md)
   - [Control flow: `if`, `elif` and `else`](common-concepts/control-flow-if-elif-and-else.md)
   - [Control flow: loops](common-concepts/control-flow-loops.md)
@@ -33,6 +36,7 @@
   - [Defining and spawning a forge](forges/defining-and-spawning-a-forge.md)
   - [Mutability: `atom` and `shadow` still apply](forges/mutability-atom-and-shadow-still-apply.md)
   - [Methods with `impl`](forges/methods-with-impl.md)
+  - [Associated functions and `Self`](forges/associated-functions-and-self.md)
   - [When to reach for a forge](forges/when-to-reach-for-a-forge.md)
 
 - [Nexuses: Shared Behaviour](nexuses.md)
@@ -53,6 +57,12 @@
   - [Projects with XPM](packages-and-modules/projects-with-xpm.md)
   - [Spore, the decentralised registry](packages-and-modules/spore-the-decentralised-registry.md)
   - [Choosing how to organise](packages-and-modules/choosing-how-to-organise.md)
+
+- [Realms: Organising Names](realms.md)
+  - [Defining a realm](realms/defining-a-realm.md)
+  - [Nested realms and `use`](realms/nested-realms-and-use.md)
+  - [Types inside a realm](realms/types-inside-a-realm.md)
+  - [Realms across the tri-modular layers](realms/realms-across-the-tri-modular-layers.md)
 
 - [Common Collections](collections.md)
   - [Storing lists of values with `Vec<T>`](collections/storing-lists-of-values-with-vec-t.md)
@@ -109,7 +119,7 @@
 
 - [More Language Features](more-language-features.md)
   - [Module state with `flux`, events with `emit` / `absorb`](more-language-features/module-state-with-flux-events-with-emit-absorb.md)
-  - [Constants with `global`](more-language-features/constants-with-global.md)
+  - [Constants: `const` and `global`](more-language-features/constants-with-global.md)
   - [Sized numerics and `char`](more-language-features/sized-numerics-and-char.md)
   - [Talking to the system](more-language-features/talking-to-the-system.md)
   - [Calling C: raw pointers](more-language-features/calling-c-raw-pointers.md)
