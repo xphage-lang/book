@@ -1,0 +1,40 @@
+// Navigating, merging and reporting errors with `json`.
+~link "json"
+
+pulse main() {
+    atom doc = json_parse("{\"users\": [{\"name\": \"nahid\", \"score\": 95}], \"live\": true}")
+    probe doc {
+        diverge Result.Ok(value) -> {
+            probe json_keys(value) {
+                diverge Option.Some(keys) -> beam f"kind {json_kind(value)}, keys {keys.len()}"
+                diverge Option.None -> beam "not an object"
+            }
+            probe json_at_path(value, "users.0.name") {
+                diverge Option.Some(name) -> {
+                    probe json_as_string(name) {
+                        diverge Option.Some(text) -> beam f"first user {text}"
+                        diverge Option.None -> beam "name is not a string"
+                    }
+                }
+                diverge Option.None -> beam "path missing"
+            }
+            beam f"has live? {json_has(value, \"live\")}"
+            atom base = json_object_empty()
+            atom version = json_string("0.1.2")
+            shadow extra = json_object_empty()
+            probe json_set(base, "version", version) {
+                diverge Option.Some(obj) -> extra = obj
+                diverge Option.None -> beam "not an object"
+            }
+            probe json_merge(value, extra) {
+                diverge Option.Some(merged) -> beam json_stringify(merged)
+                diverge Option.None -> beam "merge needs two objects"
+            }
+        }
+        diverge Result.Err(e) -> beam f"parse error at {e.position}: {e.message}"
+    }
+    probe json_parse("{not json}") {
+        diverge Result.Ok(value) -> beam "unexpected success"
+        diverge Result.Err(e) -> beam f"bad json reported at byte {e.position}"
+    }
+}
