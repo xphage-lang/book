@@ -1,0 +1,43 @@
+// URLs, HTTP messages and a UDP loopback exchange with `net`.
+~link "net"
+
+pulse main() {
+    probe url_parse("https://example.com:8443/docs?page=2") {
+        diverge Result.Ok(url) -> beam f"scheme {url.scheme} host {url.host} port {url.port} path {url.path}"
+        diverge Result.Err(e) -> beam e.message
+    }
+    atom request = http_build_request("GET", "example.com", "/", spawn Vec<str> { }, "")
+    probe http_parse_request(request) {
+        diverge Result.Ok(req) -> beam f"parsed request {req.method} {req.path}"
+        diverge Result.Err(e) -> beam e.message
+    }
+    probe http_parse_response("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nhello") {
+        diverge Result.Ok(resp) -> beam f"status {resp.status} ({http_status_text(resp.status)}) body {resp.body}"
+        diverge Result.Err(e) -> beam e.message
+    }
+    probe udp_bind("127.0.0.1", 0) {
+        diverge Result.Ok(server) -> {
+            shadow port = 0
+            probe udp_local_port(server) {
+                diverge Result.Ok(p) -> port = p
+                diverge Result.Err(e) -> beam e.message
+            }
+            probe udp_socket() {
+                diverge Result.Ok(client) -> {
+                    probe udp_send_to(client, "127.0.0.1", port, "ping") {
+                        diverge Result.Ok(sent) -> beam f"sent {sent} bytes"
+                        diverge Result.Err(e) -> beam e.message
+                    }
+                    probe udp_recv_from(server, 64) {
+                        diverge Result.Ok(packet) -> beam f"received {packet.data}"
+                        diverge Result.Err(e) -> beam e.message
+                    }
+                    udp_close(client)
+                }
+                diverge Result.Err(e) -> beam e.message
+            }
+            udp_close(server)
+        }
+        diverge Result.Err(e) -> beam e.message
+    }
+}
