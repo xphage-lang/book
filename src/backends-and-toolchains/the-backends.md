@@ -52,3 +52,19 @@ Whichever backend you pick, distribution stays simple: one
 self-contained archive per platform carries the compiler, the
 standard library source and the runtime, so the binary you install
 is the whole system.
+
+## WebAssembly
+
+The LLVM backend can cross-build to WebAssembly:
+`xphage build --backend=llvm --target=wasm32-wasi app.xp`
+produces a WASI module (it needs wasi-sdk via
+`XPHAGE_WASI_SDK` and the wasm32 runtime archive from the
+`wasm32-wasi` release asset, which ships runtime + standard
+library source only — no compiler binary; a host compiler
+does the cross-build). Programs run under any WASI host
+(Node, wasmtime, a browser with a WASI shim) with stdout,
+exit codes and preopened-directory file IO, and declarative
+`.xui` + `flux` apps build the same way. Sandbox limits are
+explicit errors, never silent stubs: networking reports
+IoError kind 8, and subprocesses / dlopen-backed TLS, crypt
+and gfx fail loudly.
