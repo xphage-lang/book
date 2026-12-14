@@ -48,6 +48,24 @@ from silicon
 true
 ```
 
-For a larger result, return a handle or index into shared state,
-or encode the value as a `str` — the Echo carries one scalar
-result, by design.
+## Aggregate Echoes
+
+`EchoAgg<T>` carries an aggregate result — a forge, `Vec`, `Map`,
+`Set`, or enum — across the same boundary, with the same
+spawn/cancellable/poll/wait/cancel/free contract. The type
+argument is explicit at spawn:
+
+```xphage
+atom e = echo_agg_spawn<Vec<str>>(|| -> Vec<str> {
+    shadow v: Vec<str> = spawn Vec<str> {}
+    v.push("hello")
+    return v
+})
+atom a = echo_agg_wait(e)
+atom b = echo_agg_wait(e)   // independent copy
+echo_agg_free(e)
+```
+
+The result is boxed in runtime-owned storage and `echo_agg_wait`
+copies out, so waiting twice yields two independent values and
+mutating one never touches the other.

@@ -68,17 +68,25 @@ The syntax is the familiar one:
 | Construct | Meaning |
 |---|---|
 | `abc` | literal text |
-| `.` | any character (any byte except newline; with `s`, newline too) |
+| `.` | any Unicode codepoint except newline (with `s`, newline too) |
 | `^` `$` | start and end of text (of line, with `m`) |
 | `[a-z]` `[^0-9]` | character class, ranges and negation |
 | `[:alpha:]` | POSIX class inside a class |
-| `\d` `\w` `\s` | digit, word and whitespace classes; `\D` `\W` `\S` are their complements |
+| `\d` `\w` `\s` | Unicode digit (Nd), word (L/M/N/Pc + `_`) and whitespace classes; `\D` `\W` `\S` are their complements |
+| `\uXXXX` `\u{XXXXXX}` `\xHH` | codepoint escapes (`\xHH` is U+00HH) |
+| `\b` `\B` | word-boundary assertions |
 | `(...)` | capturing group |
 | `(?:...)` | non-capturing group |
 | `a\|b` | alternation |
 | `*` `+` `?` | zero or more, one or more, optional |
 | `{m,n}` | between *m* and *n* repetitions |
 | `*?` `+?` `??` `{m,n}?` | the lazy forms of the quantifiers |
+
+Matching is over Unicode codepoints in UTF-8 text: classes and ranges
+see whole characters (`[é-ü]` works), while match offsets stay byte
+offsets so they compose with `str_slice`. POSIX classes stay ASCII.
+Case-insensitive matching folds simple swap-case for ASCII, Latin-1,
+Greek, and Cyrillic.
 
 Backreferences and lookahead are rejected at compile time, by name —
 they are the constructs that would break the linear-time guarantee,
