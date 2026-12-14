@@ -28,3 +28,9 @@ Updating later is one command:
 ```sh
 xforge update
 ```
+
+Release archives cover Linux x86_64/ARM64, macOS arm64,
+Windows x86_64/ARM64, FreeBSD/OpenBSD/NetBSD x86_64 and
+aarch64, DragonFly BSD x86_64, Android aarch64/x86_64, and a
+`wasm32-wasi` runtime archive. GhostBSD/HardenedBSD use the
+FreeBSD archive; CheriBSD is audit-only.
