@@ -5,7 +5,7 @@
 | Transpiler (default) | AST → C++17 → native binary |
 | LLVM | AST → LLVM IR → native binary (`--backend=llvm`) |
 | XIL | AST → XIL IR → C++ codegen → native binary (`--backend=xil`) |
-| XIL native | AST → XIL IR → x86_64/AArch64 ELF → native binary (`--backend=xil-native`) |
+| Lysogen | AST → XIL IR → XCU object → native binary (`--backend=lysogen`) |
 
 - The **transpiler** is the default. It lowers your program to
   C++17 and lets your system C++ compiler produce the native
@@ -15,10 +15,16 @@
   provides.
 - **XIL** is XPhage's own intermediate representation, generating
   C++ from that IR.
-- **XIL native** is XIL's own native codegen: the IR
-  lowers directly to an ELF object — no LLVM, no generated
-  C++ — and links against the runtime. LLVM is optional, not
-  mandatory. It targets x86_64 and AArch64 Linux at parity with
+- **Lysogen** is XPhage's own native backend (formerly called
+  xil-native; that spelling still works as an alias): the IR
+  lowers directly to **XCU**, XPhage's own relocatable object
+  format (`--emit=xcu`) — no LLVM, no generated C++. On Linux
+  x86_64 the **Lysogen linker** (`xphage link`) links XCU
+  objects with ELF objects/archives into an executable itself,
+  PLT/GOT, copy relocations and TLS included, with no cc/ld;
+  `--emit=obj` still writes an ELF object for interop, and
+  AArch64 linking uses a cross toolchain for now. LLVM is
+  optional, not mandatory. It targets x86_64 and AArch64 at parity with
   each other, and covers the full language surface the other
   backends cover: scalars, strings, control flow, calls,
   closures, collections, forge/enum values with `probe`,
@@ -31,7 +37,7 @@
 xphage main.xp
 xphage --backend=llvm main.xp
 xphage --backend=xil main.xp
-xphage --backend=xil-native main.xp   # x86_64 / AArch64 Linux
+xphage --backend=lysogen main.xp   # x86_64 / AArch64, XCU + own linker on Linux x86_64
 xphage -O main.xp          # optimised build
 xphage --emit=cpp main.xp  # inspect the generated C++
 xphage repl                # interactive REPL
