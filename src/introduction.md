@@ -4,7 +4,7 @@
 
 > **Medium learning curve. Rust-level performance ambition. No compromise on memory safety.**
 
-Most languages force a choice: easy to learn *or* fast *or* safe. XPhage refuses that trade. It is designed so a beginner can write a working program on day one, and the same language carries that program to a native binary on Linux (x86_64 and ARM64), macOS (arm64) and Windows (x86_64 and ARM64).
+Most languages force a choice: easy to learn *or* fast *or* safe. XPhage refuses that trade. It is designed so a beginner can write a working program on day one, and the same language carries that program to a native binary on Linux (x86_64 and ARM64), macOS (arm64), Windows (x86_64 and ARM64), Android and the BSD family, and to WebAssembly/WASI.
 
 ## The philosophy
 
@@ -27,7 +27,7 @@ Most languages force a choice: easy to learn *or* fast *or* safe. XPhage refuses
 
 ## How this book is organised
 
-The book is organised in parts, and each chapter is divided into topic sub-chapters you can read in order or dip into as a reference. **First Steps** installs the toolchain and builds a first project. **Language Fundamentals** covers concepts, ownership, forges, nexuses and enums. **Structuring Programs** covers packages, collections, errors and generics. **Building Real Programs** covers tests, a command-line project, XPM and Spore, and the standard library. **Advanced XPhage** covers backends, closures, concurrency and graphics, and the **Reference** appendix collects keywords, operators and tools.
+The book is organised in parts, and each chapter is divided into topic sub-chapters you can read in order or dip into as a reference. **First Steps** installs the toolchain and builds a first project. **Language Fundamentals** covers concepts, ownership, forges, nexuses and enums. **Structuring Programs** covers packages, collections, errors and generics. **Building Real Programs** covers tests, a command-line project, XPM and Spore, and the standard library. **Advanced XPhage** covers backends, closures, concurrency, Fusion UI's declarative `.xui` screens and graphics, and the **Reference** appendix collects keywords, operators and tools.
 
 ## The shape of XPhage
 

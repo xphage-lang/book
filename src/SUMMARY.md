@@ -138,6 +138,10 @@
   - [Task utilities](concurrency/task-utilities.md)
   - [Echoes](concurrency/echoes.md)
 
+- [Fusion UI: Declarative `.xui` Screens](fusion-ui.md)
+  - [Your first screen](fusion-ui/your-first-screen.md)
+  - [The professional vocabulary](fusion-ui/the-professional-vocabulary.md)
+
 - [Graphics: Windows and Drawing with `gfx`](graphics.md)
   - [Basic 3D](graphics/basic-3d.md)
   - [Installing SDL2](graphics/installing-sdl2.md)

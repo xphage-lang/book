@@ -22,8 +22,23 @@
   x86_64 the **Lysogen linker** (`xphage link`) links XCU
   objects with ELF objects/archives into an executable itself,
   PLT/GOT, copy relocations and TLS included, with no cc/ld;
-  `--emit=obj` still writes an ELF object for interop, and
-  AArch64 linking uses a cross toolchain for now. LLVM is
+  `--emit=obj` still writes an ELF object for interop. Since
+  v0.2.2 the own linker also links **AArch64 executables for
+  Linux glibc/musl, Android, FreeBSD, NetBSD and OpenBSD** — no
+  cross toolchain (x86_64 own-linking covers Linux glibc/musl).
+  The architecture is taken from the input objects
+  (mixed-architecture inputs are a hard error), each platform
+  gets its real loader, `DT_NEEDED` sonames and synthesized
+  `_start`, and `xphage link` takes `--platform=`,
+  `--needed=SONAME` and `--interp=PATH`. So
+  `xphage build --backend=lysogen --target=aarch64-unknown-freebsd`
+  cross-links from an x86_64 host given a target-platform
+  `libxprt.a` (`XPHAGE_CROSS_XPRT`) and the target sysroot lib
+  dir via `-L`. macOS, Windows, DragonFly and x86_64
+  BSD/Android builds still use the system linker driver. Proof
+  levels, stated plainly: Linux execution is harness/CI-verified;
+  the AArch64 musl/Android/BSD legs are structural checks until
+  run on target systems. LLVM is
   optional, not mandatory. It targets x86_64 and AArch64 at parity with
   each other, and covers the full language surface the other
   backends cover: scalars, strings, control flow, calls,
@@ -37,7 +52,7 @@
 xphage main.xp
 xphage --backend=llvm main.xp
 xphage --backend=xil main.xp
-xphage --backend=lysogen main.xp   # x86_64 / AArch64, XCU + own linker on Linux x86_64
+xphage --backend=lysogen main.xp   # x86_64 / AArch64, XCU + own linker (Linux, Android, FreeBSD/NetBSD/OpenBSD AArch64)
 xphage -O main.xp          # optimised build
 xphage --emit=cpp main.xp  # inspect the generated C++
 xphage repl                # interactive REPL
