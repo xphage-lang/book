@@ -73,3 +73,47 @@ only, and there are still no lifetime annotations to write.
 `xphage --allocation-report file.xp` shows how the compiler
 classified every aggregate binding. This is region ownership,
 honestly still not a full lifetime proof.
+
+Since v0.2.6 (Phase 3 of the Lysogen Memory Model) data that
+forms a graph — scenes, entities, UI nodes, anything with
+cycles — gets **generational handles** from the `world`
+standard-library module:
+
+```xphage
+~link "world"
+
+pulse main() {
+    shadow world: World<int> = world_new<int>()
+    atom a = world_add(world, 10)
+    atom b = world_add(world, 20)
+    beam world_require(world, a)
+    world_remove(world, a)
+    beam world_alive(world, a)
+    atom c = world_add(world, 30)
+    beam option_is_none(world_get(world, a))
+    beam world_require(world, c)
+    beam world_require(world, b)
+}
+```
+
+```text
+10
+false
+true
+30
+20
+```
+
+A `World<T>` owns the values in a slot table; a `Handle<T>`
+(slot index + generation + world tag) is a copyable name for
+one of them, with no lifetime annotation to write. Removing a
+value bumps its slot's generation, so every older handle is
+stale forever — even after the slot is reused, as above, the
+old handle `a` never reads the new occupant `c`.
+`world_get` returns an `Option` (`None` when stale, foreign
+or null), `world_require` panics naming the handle when
+absence is a bug, and a handle presented to a different world
+is rejected through its tag. Values are read by copy; write
+through `world_set` or `world_update`. This is stale-proof
+identity for graph data, honestly still not a full lifetime
+proof.
