@@ -26,7 +26,12 @@ parameter/return types cannot hold them — that is **XP3007**,
 and moving a local `ref`/`mut_ref` binding into `own` is
 XP3006, on every backend. Stored `own`, boundary borrows, local
 ref bindings and function types taking/returning `ref` remain
-allowed. This is deeper memory safety, honestly still not a
-full lifetime/aliasing proof. Scalars (`int`, `float`,
+allowed. Since v0.2.4 (Phase 1 of the Lysogen Memory Model)
+the checker also tracks alias, provenance and escape with
+per-pulse summaries: a `ref` cannot be upgraded to `mut_ref`,
+partial moves (`take(h.items)`) invalidate only that place,
+and mutating a container while iterating it — or using a
+borrow after its origin moved — is **XP3008**. This is deeper
+memory safety, honestly still not a full lifetime proof. Scalars (`int`, `float`,
 `bool`, `char`) copy and never move. Run `xphage --explain
 XP3001` for the long-form explanation of any code.
