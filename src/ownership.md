@@ -17,6 +17,7 @@ In this chapter:
 - [Reading a signature](ownership/reading-a-signature.md)
 - [Choosing a qualifier](ownership/choosing-a-qualifier.md)
 - [The checker enforces it](ownership/the-checker-enforces-it.md)
+- [Trust zones: capability lives in Engine](ownership/trust-zones.md)
 - [Where this is going](ownership/where-this-is-going.md)
 
 ## Summary
