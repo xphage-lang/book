@@ -69,3 +69,35 @@ echo_agg_free(e)
 The result is boxed in runtime-owned storage and `echo_agg_wait`
 copies out, so waiting twice yields two independent values and
 mutating one never touches the other.
+## Echo scopes: structured concurrency
+
+An `EchoScope` is a nursery — a parent scope that owns its
+children. Spawn children into the scope, and joining the scope
+waits for every child in spawn order and frees each one, so no
+child outlives its parent:
+
+```xphage
+~link "task"
+
+pulse main() {
+    shadow scope = echo_scope_new()
+    echo_scope_spawn(scope, |token: int| -> int { return 1 })
+    echo_scope_spawn(scope, |token: int| -> int { return 2 })
+    atom results = echo_scope_join(scope)
+    beam results.get(0) + results.get(1) * 10   // 21
+}
+```
+
+`echo_scope_cancel_join(scope)` signals cooperative
+cancellation to every child first, then joins and frees them
+all — the deterministic cleanup path when the parent no longer
+needs the work. Each child receives its cancellation token, as
+with `echo_spawn_cancellable`.
+
+The compiler also proves the sharing side. A child may capture
+snapshot copies of your values and read immutable globals, but
+touching a mutable global or `flux` from a child is error
+XP3015, and capturing a `ref`/`mut_ref` alias or a raw pointer
+is XP3016 — both are data races waiting to happen. Share
+changing state through a channel, an atomic, a mutex, or a
+generational handle instead.
