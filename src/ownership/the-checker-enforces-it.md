@@ -35,3 +35,41 @@ borrow after its origin moved — is **XP3008**. This is deeper
 memory safety, honestly still not a full lifetime proof. Scalars (`int`, `float`,
 `bool`, `char`) copy and never move. Run `xphage --explain
 XP3001` for the long-form explanation of any code.
+
+Since v0.2.5 (Phase 2 of the Lysogen Memory Model) you can
+also group short-lived aggregates in a **capsule** — an arena
+region released in bulk at the end of the block:
+
+```xphage
+pulse main() -> int {
+    shadow total = 0
+    capsule scratch {
+        atom users = spawn Vec<str> {}
+        users.push("nahid")
+        users.push("aeon")
+        shadow body = users[0] + "+" + users[1]
+        beam body
+        total = body.len()
+    }
+    beam total
+    return 0
+}
+```
+
+```text
+nahid+aeon
+10
+```
+
+Aggregates allocated inside the capsule are freed together
+when it exits — including through `break`, `continue`, or a
+scalar `return`. Scalars and output cross the boundary freely,
+but an aggregate itself may not escape: assigning it to an
+outer variable, returning it, or pushing it into an outer
+container is error **XP3009**, with help text suggesting you
+extract a scalar, copy the bytes out (`out += body`), or move
+the capsule outward. The name after `capsule` is documentation
+only, and there are still no lifetime annotations to write.
+`xphage --allocation-report file.xp` shows how the compiler
+classified every aggregate binding. This is region ownership,
+honestly still not a full lifetime proof.
