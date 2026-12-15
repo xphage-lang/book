@@ -2,8 +2,9 @@
 
 Today the model is `own`/`ref`/`mut_ref` qualifiers with value semantics,
 bounds-checked containers, the move/borrow checks above, capsule arena
-regions, generational handles, and tri-modular trust zones that confine
-FFI, `unsafe` and ambient authority to the Engine zone. The
+regions, generational handles, tri-modular trust zones that confine
+FFI, `unsafe` and ambient authority to the Engine zone, and
+compiler-controlled layout with proof-based check elimination. The
 stated direction is to deepen the guarantees behind that same simple
 surface — toward Rust level or close, without letting the learning
 curve climb to Rust's. The surface you are learning in this chapter

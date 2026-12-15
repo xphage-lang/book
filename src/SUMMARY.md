@@ -31,6 +31,7 @@
   - [Choosing a qualifier](ownership/choosing-a-qualifier.md)
   - [The checker enforces it](ownership/the-checker-enforces-it.md)
   - [Trust zones: capability lives in Engine](ownership/trust-zones.md)
+  - [Layout and check elimination](ownership/layout-and-checks.md)
   - [Where this is going](ownership/where-this-is-going.md)
 
 - [Using Forges to Structure Data](forges.md)
