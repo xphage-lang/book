@@ -19,7 +19,8 @@ clearly and highlighting and snippets keep working.
 
 Install it from
 [Open VSX](https://open-vsx.org/extension/xphage-lang/vscode-xphage)
-(search for `xphage-lang.vscode-xphage` in VS Code-compatible
+(verified `xphage-lang` namespace; search for
+`xphage-lang.vscode-xphage` in VS Code-compatible
 editors that use Open VSX), or from the `.vsix` package on the
 [latest GitHub Release](https://github.com/xphage-lang/vscode-xphage/releases/latest)
 — download `vscode-xphage-0.1.0.vsix` — then run
