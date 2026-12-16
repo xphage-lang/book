@@ -30,3 +30,18 @@ A few things to notice:
 
 Vectors of strings work exactly the same way — only the type argument
 changes, as the last lines of the example show.
+
+When you know roughly how large a vector will grow, `reserve`
+asks for that capacity up front (since v0.3.0, on every
+backend):
+
+```xphage
+shadow scores: Vec<int> = spawn Vec<int> {}
+scores.reserve(1000)   // one allocation, then 1000 pushes
+```
+
+It is an exact-fit capacity hint: contents and length are
+untouched, and a non-positive request — or one below the
+current length — is a no-op. Profile-guided builds insert the
+same call automatically where training shows a Vec growing
+large (see *Layout and check elimination*).

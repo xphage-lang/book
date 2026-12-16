@@ -5,8 +5,14 @@ bounds-checked containers, the move/borrow checks above, capsule arena
 regions, generational handles, tri-modular trust zones that confine
 FFI, `unsafe` and ambient authority to the Engine zone, and
 compiler-controlled layout with proof-based check elimination, Echo
-structured concurrency with compile-time data-race checks, and
-declared FFI contracts with a callback lifetime guard. The
+structured concurrency with compile-time data-race checks,
+declared FFI contracts with a callback lifetime guard, an
+executable formal core for a subset of the language (typing and
+ownership rules with small-step semantics, invariant-checked on
+generated programs and differentially tested against every
+backend — a proof sketch, not a mechanized proof), and
+profile-guided layout/allocation. That completes the
+seven-phase Lysogen Memory Model plan. The
 stated direction is to deepen the guarantees behind that same simple
 surface — toward Rust level or close, without letting the learning
 curve climb to Rust's. The surface you are learning in this chapter

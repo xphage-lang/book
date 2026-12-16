@@ -68,6 +68,45 @@ array-of-structs to struct-of-arrays column candidates where a
 alignment, field offsets) of extern-crossing forges, and how
 many bounds checks were proven redundant and removed.
 
+## Profile-guided layout (since v0.3.0)
+
+Phase 7 adds profile-guided optimization (PGO), the same
+two-step shape as LLVM/rustc PGO. Build a training binary, run
+it on a representative workload, then rebuild guided by the
+profile it wrote:
+
+```bash
+xphage build --pgo-generate=app.xprof -o app-train app.xp
+./app-train
+xphage build --pgo-use=app.xprof -o app app.xp
+```
+
+The training run counts pulse entries, probe-arm hits and Vec
+spawn/push sites, plus runtime allocation counters. The guided
+rebuild applies only semantics-preserving transforms, on the
+shared AST before any backend sees it, so every backend runs
+the same guided program:
+
+- a Vec whose average final length was large gets a
+  `reserve(avg)` right after its spawn — one allocation
+  instead of the growth reallocations;
+- literal probe arms are sorted hot-first (wildcard last), so
+  the common case pays fewer comparisons; first-match
+  semantics is unchanged;
+- top-level pulses are ordered hot-first for
+  instruction-cache locality.
+
+`xphage --pgo-use=app.xprof --layout-report app.xp` is the
+allocation/cache report: hot pulses, allocation counters, the
+capsule peak working set in cache lines, probe order with hit
+counts, and each Vec presize with its byte and cache-line
+cost. A stale profile is safe — sites that no longer match
+keep their un-guided form. Limits: allocation counters count
+runtime (`xprt`) allocations only, training pays counter
+overhead and needs a representative workload, presize needs a
+single spawn site per Vec, and arm reorder applies to literal
+arms only.
+
 ## Honest limits
 
 There is no automatic hot/cold split or struct-of-arrays
