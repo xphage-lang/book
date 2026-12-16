@@ -12,7 +12,13 @@ ownership rules with small-step semantics, invariant-checked on
 generated programs and differentially tested against every
 backend — a proof sketch, not a mechanized proof), and
 profile-guided layout/allocation. That completes the
-seven-phase Lysogen Memory Model plan. The
+seven-phase Lysogen Memory Model plan, and v0.3.2 deepens it:
+automatic capsule placement, linear-scan register allocation
+in Lysogen native, cheap integer-id PGO counters, deeper
+bounds-check elimination, a widened formal core, and
+container round-trip provenance — measured in
+[The Lysogen Memory Model](../lysogen-memory-model.md)
+chapter. The
 stated direction is to deepen the guarantees behind that same simple
 surface — toward Rust level or close, without letting the learning
 curve climb to Rust's. The surface you are learning in this chapter

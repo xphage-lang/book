@@ -1,0 +1,10 @@
+~link "task"
+
+pulse main() {
+    shadow scope = echo_scope_new()
+    echo_scope_spawn(scope, |token: int| -> int { return 1 })
+    echo_scope_spawn(scope, |token: int| -> int { return 2 })
+    shadow results = echo_scope_join(scope)
+    beam results[0]
+    beam results[1]
+}

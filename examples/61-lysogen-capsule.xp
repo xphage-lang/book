@@ -1,0 +1,13 @@
+pulse main() -> int {
+    shadow total = 0
+    capsule request {
+        atom users = spawn Vec<str> {}
+        users.push("nahid")
+        users.push("aeon")
+        shadow body = users[0] + "+" + users[1]
+        beam body
+        total = body.len()
+    }
+    beam total
+    return 0
+}

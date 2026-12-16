@@ -18,7 +18,12 @@ In this chapter:
 - [Choosing a qualifier](ownership/choosing-a-qualifier.md)
 - [The checker enforces it](ownership/the-checker-enforces-it.md)
 - [Trust zones: capability lives in Engine](ownership/trust-zones.md)
+- [Layout and check elimination](ownership/layout-and-checks.md)
 - [Where this is going](ownership/where-this-is-going.md)
+
+The whole model — all seven Lysogen phases and the v0.3.2
+deepening — is collected in
+[The Lysogen Memory Model](lysogen-memory-model.md) chapter.
 
 ## Summary
 

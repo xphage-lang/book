@@ -1,0 +1,13 @@
+pulse main() -> int {
+    shadow total = 0
+    shadow i = 0
+    while i < 5 {
+        atom row = spawn Vec<int> {}
+        row.push(i)
+        row.push(i * 10)
+        total += row[0] + row[1]
+        i += 1
+    }
+    beam total
+    return 0
+}

@@ -119,6 +119,14 @@
   - [The backends](backends-and-toolchains/the-backends.md)
   - [Toolchains with xforge](backends-and-toolchains/toolchains-with-xforge.md)
 
+- [The Lysogen Memory Model](lysogen-memory-model.md)
+  - [Proof foundation and capsule ownership](lysogen-memory-model/proof-and-capsules.md)
+  - [Generational handles and trust zones](lysogen-memory-model/handles-and-zones.md)
+  - [Layout, check elimination and PGO](lysogen-memory-model/layout-checks-pgo.md)
+  - [Echo safety, FFI contracts and the formal core](lysogen-memory-model/echo-ffi-formal-core.md)
+  - [The v0.3.2 deepening, measured](lysogen-memory-model/deepening-measured.md)
+  - [Diagnostics reference: XP3001–XP3018](lysogen-memory-model/diagnostics.md)
+
 - [More Language Features](more-language-features.md)
   - [Module state with `flux`, events with `emit` / `absorb`](more-language-features/module-state-with-flux-events-with-emit-absorb.md)
   - [Constants: `const` and `global`](more-language-features/constants-with-global.md)
