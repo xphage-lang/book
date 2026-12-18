@@ -5,7 +5,7 @@ native backend that implements it most directly. This chapter
 is the whole model in one place: the seven phases that built
 it (v0.2.4 through v0.3.0), and the deepening release
 (v0.3.2) that closed the measured gaps an audit found in
-them.
+them, and the proof-deepening release (v0.3.3).
 
 The design goal never changed across those releases:
 **Rust-level performance and memory safety behind a
@@ -33,6 +33,7 @@ test the compiler against them.
 | 6 Echo and FFI safety | v0.2.9 | `EchoScope` nurseries, data-race proof XP3015/XP3016, FFI contracts XP3017/XP3018, `ffi` module | `echo_scope_*`, `contract { ... }` on `extern` |
 | 7 Formal core and PGO | v0.3.0 | executable core semantics (`make check-formal`), profile-guided layout/allocation | `--pgo-generate` / `--pgo-use` when profiling |
 | Deepening | v0.3.2 | automatic capsule placement, linear-scan register allocation, cheap PGO counters, deeper check elimination, widened formal core, container round-trip provenance | `--no-auto-capsule` only if you want out |
+| Proof deepening | v0.3.3 | Send/Sync structural inference, inference-first region polymorphism, Polonius-style loan liveness XP3020/XP3021, orphan rule across packages XP2022/XP2023, widened Lean 4 mechanized core | nothing new |
 
 Read the phase sub-chapters for the detail; this page is the
 map. Two habits hold across all of it:
