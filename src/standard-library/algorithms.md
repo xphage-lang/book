@@ -1,8 +1,9 @@
 # Algorithms
 
 The `algo` module is the dedicated home for classic algorithms:
-sorting, searching, selection, prefix sums, a priority queue,
-union-find, graphs, and string search. The small helpers stay in
+sorting, searching, selection, prefix sums, priority queues,
+union-find, graphs (traversal, shortest paths, spanning trees,
+strongly connected components), and string search. The small helpers stay in
 `collections` (`vec_sorted`, `vec_sort_by`, `vec_binary_search`,
 `vec_index_of`); `algo` builds on them rather than duplicating
 them, so `~link "algo"` gives you both surfaces.
@@ -40,7 +41,9 @@ A binary min-heap lives directly in a `Vec<T>`:
 `heap_push`/`heap_pop`/`heap_peek`, `heapify` to build one in
 place, and `heap_sort` to extract a sorted copy. The `pq_*`
 names are the same operations read as a priority queue —
-smallest priority first.
+smallest priority first. The max-heap twin (`heap_max_push`,
+`heap_max_pop`, `heap_max_peek`, `heapify_max`,
+`heap_sort_desc`, `pq_max_*`) serves largest first.
 
 ## Union-find
 
@@ -64,6 +67,27 @@ pair and `graph_dijkstra` returns the shortest distance to
 every node, with `-1` for unreachable nodes. Weights must be
 non-negative; a negative weight is a named panic, because
 Dijkstra's algorithm would otherwise answer silently wrong.
+
+When weights may be negative, `graph_bellman_ford` returns the
+distances paired with a `reachable` table (a negative distance
+is legal, so no sentinel could mean "unreachable"), or `None`
+when a negative-weight cycle is reachable from the start.
+`graph_floyd_warshall` does the same for every pair of nodes
+at once, answering `None` if the graph contains any negative
+cycle. `graph_astar` searches toward one goal: you supply a
+heuristic estimate of the remaining cost for each node, and
+it returns the node path — a shortest one as long as your
+heuristic never overestimates — or `None` when the goal is
+unreachable.
+
+For an undirected weighted graph, `graph_kruskal` (over a list
+of `(u, v, weight)` edges) and `graph_prim` (over the
+adjacency list, from a start node) return the edges of a
+minimum spanning tree; on a disconnected graph Kruskal
+returns a minimum spanning forest. `graph_scc` partitions a
+directed graph into its strongly connected components — the
+groups inside which every node can reach every other — each
+component sorted ascending.
 
 ## String search
 
