@@ -7,8 +7,7 @@ v0.3.2 closes them. Every number on this page is measured —
 5 runs on an x86_64 Linux machine (AMD EPYC 9D25), each
 variant required to print the identical checksum. Nothing
 here is estimated; where a tool was absent on the benchmark
-machine (Kotlin), the file says so instead of inventing a
-column.
+machine, the file says so instead of inventing a column.
 
 ## Automatic capsule placement
 
