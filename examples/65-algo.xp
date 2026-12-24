@@ -1,0 +1,55 @@
+~link "algo"
+
+pulse main() {
+    shadow scores: Vec<int> = spawn Vec<int> { }
+    scores.push(7)
+    scores.push(2)
+    scores.push(9)
+    scores.push(2)
+    scores.push(5)
+
+    atom sorted = algo_sort(scores)
+    shadow line = "sorted"
+    for i in 0..sorted.len() {
+        line = f"{line} {sorted.get(i)}"
+    }
+    beam line
+    beam f"twos {algo_count_sorted(sorted, 2)}"
+    probe algo_kth_smallest(scores, 2) {
+        diverge Option.Some(v) -> beam f"median-ish {v}"
+        diverge Option.None -> beam "none"
+    }
+
+    shadow pq: Vec<int> = spawn Vec<int> { }
+    pq_push(pq, 30)
+    pq_push(pq, 10)
+    pq_push(pq, 20)
+    probe pq_pop(pq) {
+        diverge Option.Some(v) -> beam f"first out {v}"
+        diverge Option.None -> beam "empty"
+    }
+
+    shadow uf = uf_new(4)
+    uf_union(uf, 0, 1)
+    uf_union(uf, 1, 2)
+    beam f"0~2 {uf_connected(uf, 0, 2)} groups {uf_components(uf)}"
+
+    shadow wadj: Vec<Vec<(int, int)>> = spawn Vec<Vec<(int, int)>> { }
+    shadow w0: Vec<(int, int)> = spawn Vec<(int, int)> { }
+    w0.push((1, 4))
+    w0.push((2, 1))
+    wadj.push(w0)
+    shadow w1: Vec<(int, int)> = spawn Vec<(int, int)> { }
+    w1.push((3, 1))
+    wadj.push(w1)
+    shadow w2: Vec<(int, int)> = spawn Vec<(int, int)> { }
+    w2.push((1, 2))
+    wadj.push(w2)
+    shadow w3: Vec<(int, int)> = spawn Vec<(int, int)> { }
+    wadj.push(w3)
+    atom dist = graph_dijkstra(wadj, 0)
+    beam f"dist to 3: {dist.get(3)}"
+
+    atom hits = algo_kmp_search("mississippi", "issi")
+    beam f"issi hits {hits.len()} first {hits.get(0)}"
+}
