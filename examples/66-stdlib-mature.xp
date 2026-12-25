@@ -1,0 +1,30 @@
+~link "string"
+~link "collections"
+~link "os"
+
+pulse main() {
+    shadow report = sb_new()
+    sb_push_line(report, "word counts")
+    shadow counts: Map<str, int> = spawn Map<str, int> { }
+    shadow words: Vec<str> = spawn Vec<str> { }
+    words.push("the")
+    words.push("cat")
+    words.push("the")
+    for i in 0..words.len() {
+        map_update_or_insert(counts, words.get(i), 1, |n| n + 1)
+    }
+    atom entries = map_entries(counts)
+    for i in 0..entries.len() {
+        atom e = entries.get(i)
+        sb_push(report, e.0)
+        sb_push(report, ": ")
+        sb_push_int(report, e.1)
+        sb_push_line(report, "")
+    }
+    beam sb_build(report)
+    atom cmd = "echo captured"
+    probe os_capture(cmd) {
+        diverge Result.Ok(r) -> beam f"exit {r.code}, output [{str_trim(r.output)}]"
+        diverge Result.Err(e) -> beam f"could not run: {e.message}"
+    }
+}
