@@ -31,7 +31,15 @@ whole chain and is happy when it already exists, which makes it the
 right call before writing into a fresh output tree. `io_list_dir`
 returns the entry names in a directory. `io_temp_file` creates a
 fresh temporary file and returns its path, and `io_temp_dir` names
-the system temporary directory.
+the system temporary directory; `io_make_temp_dir` goes one step
+further and creates a unique temporary directory for build scratch.
+For build-driver questions there is metadata beyond size:
+`io_mtime_ms` reports a file's modification time as a `Result`
+(the comparison an incremental rebuild makes), `io_is_symlink`
+and `io_is_executable` classify without failing, and
+`io_canonical_path` resolves a path with symlinks followed — the
+identity two different spellings of one module file share — as a
+`Result` that errors when the path does not exist.
 
 ```xphage
 {{#include ../../examples/41-io-paths.xp}}
@@ -105,7 +113,7 @@ handler covers files, processes and sockets alike.
 | Group | Pulses |
 |---|---|
 | Files | `io_read`, `io_read_bytes`, `io_write`, `io_write_bytes`, `io_append`, `io_read_lines`, `io_write_lines`, `io_append_line`, `io_copy`, `io_move`, `io_delete`, `io_size` |
-| Directories | `io_exists`, `io_is_file`, `io_is_dir`, `io_mkdir`, `io_mkdir_all`, `io_list_dir`, `io_temp_file`, `io_temp_dir` |
+| Directories | `io_exists`, `io_is_file`, `io_is_dir`, `io_mkdir`, `io_mkdir_all`, `io_list_dir`, `io_temp_file`, `io_temp_dir`, `io_make_temp_dir`, `io_mtime_ms`, `io_is_symlink`, `io_is_executable`, `io_canonical_path` |
 | Console | `print`, `eprint`, `input` (line output is the `beam` statement) |
 | Paths | `path_join`, `path_join3`, `path_join_all`, `path_basename`, `path_dirname`, `path_extension`, `path_stem`, `path_with_extension`, `path_with_file_name`, `path_components`, `path_strip_prefix`, `path_relative_to`, `path_normalize`, `path_is_absolute`, `path_absolute` |
 | Errors | `io_error`, `io_error_kind_name` |
