@@ -88,6 +88,30 @@ sequence is reported rather than guessed at. `str_to_hex` and
 `str_levenshtein` measures edit distance — the same measure behind
 "did you mean …?" suggestions.
 
+## Building a string piece by piece
+
+Repeated `out = out + piece` copies the whole prefix on every step,
+so assembling a large string that way is quadratic. `StringBuilder`
+is the canonical incremental form: `sb_new` starts one,
+`sb_push`/`sb_push_char`/`sb_push_int`/`sb_push_bool`/`sb_push_line`
+append pieces, `sb_len` and `sb_is_empty` report progress,
+`sb_clear` resets it for reuse, and `sb_build` joins everything in
+one pass — linear in the output size. Building does not consume the
+builder, so you can snapshot, push more, and build again.
+`str_join` remains the one-shot form for a `Vec<str>` already in hand.
+
+```xphage
+{{#include ../../examples/66-stdlib-mature.xp}}
+```
+
+```text
+word counts
+the: 2
+cat: 1
+
+exit 0, output [captured]
+```
+
 ## Reference
 
 | Group | Pulses |
@@ -100,4 +124,5 @@ sequence is reported rather than guessed at. `str_to_hex` and
 | Classify | `str_is_ascii`, `str_is_alpha`, `str_is_digit`, `str_is_alnum`, `str_is_upper`, `str_is_lower`, `str_is_utf8` |
 | Parse and format | `str_parse_int`, `str_parse_float`, `str_parse_bool`, `str_parse_int_radix`, `int_to_str_radix`, `int_to_str`, `bool_to_str`, `float_to_str`, `float_to_str_prec`, `str_format_float`, `str_format_int`, `str_format_hex`, `str_format_bin`, `str_to_int`, `str_to_float`, `str_to_bool` |
 | Encode | `str_url_encode`, `str_url_decode`, `str_to_hex`, `hex_to_str`, `str_levenshtein` |
+| Builder | `StringBuilder`, `sb_new`, `sb_push`, `sb_push_char`, `sb_push_int`, `sb_push_bool`, `sb_push_line`, `sb_len`, `sb_is_empty`, `sb_clear`, `sb_build` |
 | Characters | `char_is_digit`, `char_is_alpha`, `char_is_alnum`, `char_is_lower`, `char_is_upper`, `char_is_space`, `char_is_hexdigit`, `char_to_upper`, `char_to_lower`, `char_to_digit`, `char_to_str`, `str_from_byte` |
