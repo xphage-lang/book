@@ -27,6 +27,13 @@ a compiler reading source from a pipe wants. Reading consumes
 stdin, so a second call returns an empty result. `io_copy` and
 `io_move` relocate files, `io_delete` removes a file or
 an empty directory, and `io_size` reports a file's length.
+`io_write_atomic(path, content)` replaces a file atomically: it
+writes a sibling temp file and renames it over `path`, so readers
+see the old file or the new one, never a torn write; on failure
+the temp is removed and the original is untouched. That is atomic
+visibility, not crash durability — there is no fsync, and the
+fixed temp name means concurrent writers to one path must
+serialize.
 
 ## Directories and metadata
 
@@ -34,7 +41,17 @@ an empty directory, and `io_size` reports a file's length.
 failing. `io_mkdir` creates one directory; `io_mkdir_all` creates the
 whole chain and is happy when it already exists, which makes it the
 right call before writing into a fresh output tree. `io_list_dir`
-returns the entry names in a directory. `io_temp_file` creates a
+returns the entry names in a directory. `io_walk_dir(path)`
+lists every entry under a directory recursively as full paths, in
+deterministic depth-first order (a directory before its contents,
+siblings sorted), so source discovery is reproducible and filters
+with `io_is_file`/`path_extension`; any unreadable directory
+fails the whole walk rather than returning a partial list, and
+nesting past 128 — a symlink cycle, since `io_is_dir` follows
+links — is an `invalid_input` error instead of a hang.
+`io_remove_all(path)` removes a file or a whole tree
+children-before-parents and is idempotent: `Ok(false)` when the
+path did not exist. `io_temp_file` creates a
 fresh temporary file and returns its path, and `io_temp_dir` names
 the system temporary directory.
 
@@ -97,8 +114,8 @@ handler covers files, processes and sockets alike.
 
 | Group | Pulses |
 |---|---|
-| Files | `io_read`, `io_read_bytes`, `io_write`, `io_write_bytes`, `io_append`, `io_read_lines`, `io_write_lines`, `io_append_line`, `io_copy`, `io_move`, `io_delete`, `io_size` |
-| Directories | `io_exists`, `io_is_file`, `io_is_dir`, `io_mkdir`, `io_mkdir_all`, `io_list_dir`, `io_temp_file`, `io_temp_dir` |
+| Files | `io_read`, `io_read_bytes`, `io_write`, `io_write_bytes`, `io_append`, `io_read_lines`, `io_write_lines`, `io_append_line`, `io_copy`, `io_move`, `io_delete`, `io_size`, `io_write_atomic` |
+| Directories | `io_exists`, `io_is_file`, `io_is_dir`, `io_mkdir`, `io_mkdir_all`, `io_list_dir`, `io_walk_dir`, `io_remove_all`, `io_temp_file`, `io_temp_dir` |
 | Console | `print`, `eprint`, `input`, `io_read_stdin`, `io_read_stdin_lines` (line output is the `beam` statement) |
 | Paths | `path_join`, `path_join3`, `path_basename`, `path_dirname`, `path_extension`, `path_stem`, `path_with_extension`, `path_normalize`, `path_is_absolute`, `path_absolute` |
 | Errors | `io_error`, `io_error_kind_name` |
