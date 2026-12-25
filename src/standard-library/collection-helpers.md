@@ -75,6 +75,21 @@ union size 3, cli only in a? true
 doubled age 60
 ```
 
+### Entry and iteration
+
+Counting and grouping want look-up-and-update in one step.
+`map_update_or_insert(m, k, 1, |n| n + 1)` is the occurrence
+counter: it stores `1` for a new key and increments an existing
+one, returning the stored value either way. Its parts are available
+separately — `map_get_or_insert` (insert a fallback only when
+absent), `map_get_or_insert_with` (compute the fallback only on a
+miss), and `map_update` (transform when present, `None` and no
+insert when absent). `map_entries` lists every `(key, value)` pair
+as a `Vec` in insertion order, ready to iterate, sort or render;
+`map_each` and `set_each` call a pulse per entry for side effects
+such as printing — closures capture by snapshot, so accumulate a
+result by iterating `map_entries` instead.
+
 The same combinator style applies to `Option` and `Result` in the
 `core` module — `option_map`, `option_and_then`, `result_map` and
 friends ([Core](core.md)).
@@ -86,5 +101,5 @@ friends ([Core](core.md)).
 | Transform | `vec_map`, `vec_filter`, `vec_fold`, `vec_reduce`, `vec_flat_map`, `vec_flatten`, `vec_partition` |
 | Query | `vec_contains`, `vec_index_of`, `vec_count`, `vec_any`, `vec_all`, `vec_find`, `vec_position`, `vec_binary_search`, `vec_min_int`, `vec_max_int`, `vec_min_by`, `vec_max_by`, `vec_sum_int`, `vec_sum_float`, `vec_product_int` |
 | Reshape | `vec_sorted`, `vec_sorted_desc`, `vec_sort_by`, `vec_reversed`, `vec_take`, `vec_drop`, `vec_take_while`, `vec_drop_while`, `vec_chunk`, `vec_zip`, `vec_enumerate`, `vec_dedup`, `vec_unique`, `freq_of`, `group_pairs` |
-| Maps | `map_get`, `map_get_or`, `map_put`, `map_remove`, `map_has`, `map_len`, `map_is_empty`, `map_clear`, `map_keys`, `map_values`, `map_keys_sorted`, `map_merge_into`, `map_map_values` |
-| Sets | `set_has`, `set_put`, `set_discard`, `set_len`, `set_is_empty`, `set_clear`, `set_from_vec`, `set_union`, `set_intersect`, `set_diff`, `set_is_subset`, `set_equals`, `set_to_sorted_vec` |
+| Maps | `map_get`, `map_get_or`, `map_put`, `map_remove`, `map_has`, `map_len`, `map_is_empty`, `map_clear`, `map_keys`, `map_values`, `map_keys_sorted`, `map_merge_into`, `map_map_values`, `map_entries`, `map_get_or_insert`, `map_get_or_insert_with`, `map_update`, `map_update_or_insert`, `map_each` |
+| Sets | `set_has`, `set_put`, `set_discard`, `set_len`, `set_is_empty`, `set_clear`, `set_from_vec`, `set_union`, `set_intersect`, `set_diff`, `set_is_subset`, `set_equals`, `set_to_sorted_vec`, `set_each` |
