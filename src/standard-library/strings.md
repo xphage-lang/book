@@ -88,29 +88,22 @@ sequence is reported rather than guessed at. `str_to_hex` and
 `str_levenshtein` measures edit distance — the same measure behind
 "did you mean …?" suggestions.
 
-## Building a string piece by piece
+## Ordering and hashing
 
-Repeated `out = out + piece` copies the whole prefix on every step,
-so assembling a large string that way is quadratic. `StringBuilder`
-is the canonical incremental form: `sb_new` starts one,
-`sb_push`/`sb_push_char`/`sb_push_int`/`sb_push_bool`/`sb_push_line`
-append pieces, `sb_len` and `sb_is_empty` report progress,
-`sb_clear` resets it for reuse, and `sb_build` joins everything in
-one pass — linear in the output size. Building does not consume the
-builder, so you can snapshot, push more, and build again.
-`str_join` remains the one-shot form for a `Vec<str>` already in hand.
+`str_compare(a, b)` orders two strings byte-wise and answers `-1`,
+`0` or `1` — the same order Rust's `str` and Go's `strings.Compare`
+use. A prefix sorts before its extension (`"app"` before
+`"apple"`), capitals sort before lowercase (`"Z"` before `"a"`), and
+there is no locale or case folding; for UTF-8 text, byte order is
+code-point order. It is the comparator to hand to `vec_sort_by`,
+`vec_binary_search`, `vec_min_by` and `vec_max_by` when sorting
+names, keywords or symbol tables.
 
-```xphage
-{{#include ../../examples/66-stdlib-mature.xp}}
-```
-
-```text
-word counts
-the: 2
-cat: 1
-
-exit 0, output [captured]
-```
+`str_hash(s)` is a deterministic 64-bit FNV-1a hash: the same string
+hashes to the same `u64` on every backend, platform and run, which
+is what interning and bucket tables need. It is **not**
+cryptographic and not resistant to hash flooding, and collisions are
+possible — confirm a bucket hit with `==` before trusting it.
 
 ## Reference
 
@@ -124,5 +117,5 @@ exit 0, output [captured]
 | Classify | `str_is_ascii`, `str_is_alpha`, `str_is_digit`, `str_is_alnum`, `str_is_upper`, `str_is_lower`, `str_is_utf8` |
 | Parse and format | `str_parse_int`, `str_parse_float`, `str_parse_bool`, `str_parse_int_radix`, `int_to_str_radix`, `int_to_str`, `bool_to_str`, `float_to_str`, `float_to_str_prec`, `str_format_float`, `str_format_int`, `str_format_hex`, `str_format_bin`, `str_to_int`, `str_to_float`, `str_to_bool` |
 | Encode | `str_url_encode`, `str_url_decode`, `str_to_hex`, `hex_to_str`, `str_levenshtein` |
-| Builder | `StringBuilder`, `sb_new`, `sb_push`, `sb_push_char`, `sb_push_int`, `sb_push_bool`, `sb_push_line`, `sb_len`, `sb_is_empty`, `sb_clear`, `sb_build` |
+| Order and hash | `str_compare`, `str_hash` |
 | Characters | `char_is_digit`, `char_is_alpha`, `char_is_alnum`, `char_is_lower`, `char_is_upper`, `char_is_space`, `char_is_hexdigit`, `char_to_upper`, `char_to_lower`, `char_to_digit`, `char_to_str`, `str_from_byte` |
