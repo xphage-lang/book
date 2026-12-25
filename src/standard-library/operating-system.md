@@ -42,7 +42,15 @@ same program works on every platform.
 ## Running commands
 
 `os_exec` runs a shell command, waits for it, and returns its exit
-code; `os_exec_detach` starts one without waiting. This is the pulse
+code; `os_exec_detach` starts one without waiting. When you need
+what the command printed, `os_capture` runs it and returns
+`Result<ProcOutput, IoError>`: `output` is stdout exactly as
+written (nothing stripped) and `code` is always the exit status —
+a command that ran and failed is `Ok` with its non-zero code, `-N`
+means it was killed by signal `N`, and `Err` means it could not be
+spawned at all. stderr is inherited; append `2>&1` to merge it into
+the captured output. (The `proc` keyword is the terse form: stdout
+only, one trailing newline stripped, no exit code.) This is the pulse
 the ecosystem's own tools are built on — XPM and xforge drive the
 compiler through it — and it is equally at home in build scripts and
 automation written in XPhage.
@@ -82,6 +90,6 @@ slept 1 ms
 |---|---|
 | Platform | `os_platform`, `os_arch`, `os_is_64bit`, `os_name`, `os_cpu_count`, `os_cpu_model`, `os_hostname`, `os_username`, `os_total_ram_mb`, `os_free_ram_mb`, `os_uptime_ms` |
 | Environment | `os_env_get`, `os_env_set`, `os_env_has` |
-| Arguments and process | `os_argc`, `os_arg`, `os_args`, `os_pid`, `os_ppid`, `os_exit`, `os_exec`, `os_exec_detach` |
+| Arguments and process | `os_argc`, `os_arg`, `os_args`, `os_pid`, `os_ppid`, `os_exit`, `os_exec`, `os_exec_detach`, `os_capture`, `ProcOutput` |
 | Directories | `os_cwd`, `os_chdir`, `os_home_dir`, `os_config_dir`, `os_temp_dir` |
 | Time | `os_time_ms`, `os_time_ns`, `os_sleep`, `os_date`, `os_time`, `os_datetime`, `os_timestamp_to_date`, `os_date_to_timestamp`, `os_weekday`, `os_weekday_name`, `os_is_leap_year`, `os_format_duration_ms` |
