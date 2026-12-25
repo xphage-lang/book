@@ -20,7 +20,12 @@ byte-for-byte — payloads with embedded NUL bytes round-trip whole.
 how many bytes landed; `io_append` adds to the end. For line-oriented
 data, `io_read_lines` returns a `Vec<str>`, `io_write_lines` writes
 one, and `io_append_line` appends a single line with its newline.
-`io_copy` and `io_move` relocate files, `io_delete` removes a file or
+Piped input has its own whole-read form: `io_read_stdin` returns
+all of stdin exactly, and `io_read_stdin_lines` returns it as lines
+(the stdin counterpart of `io_read_lines`) — the shape a filter or
+a compiler reading source from a pipe wants. Reading consumes
+stdin, so a second call returns an empty result. `io_copy` and
+`io_move` relocate files, `io_delete` removes a file or
 an empty directory, and `io_size` reports a file's length.
 
 ## Directories and metadata
@@ -94,6 +99,6 @@ handler covers files, processes and sockets alike.
 |---|---|
 | Files | `io_read`, `io_read_bytes`, `io_write`, `io_write_bytes`, `io_append`, `io_read_lines`, `io_write_lines`, `io_append_line`, `io_copy`, `io_move`, `io_delete`, `io_size` |
 | Directories | `io_exists`, `io_is_file`, `io_is_dir`, `io_mkdir`, `io_mkdir_all`, `io_list_dir`, `io_temp_file`, `io_temp_dir` |
-| Console | `print`, `eprint`, `input` (line output is the `beam` statement) |
+| Console | `print`, `eprint`, `input`, `io_read_stdin`, `io_read_stdin_lines` (line output is the `beam` statement) |
 | Paths | `path_join`, `path_join3`, `path_basename`, `path_dirname`, `path_extension`, `path_stem`, `path_with_extension`, `path_normalize`, `path_is_absolute`, `path_absolute` |
 | Errors | `io_error`, `io_error_kind_name` |
