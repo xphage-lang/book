@@ -25,10 +25,12 @@ reads as one vocabulary rather than sixteen separate ones.
 | `collections` | Higher-order `Vec`/`Map`/`Set` helpers | [Collection helpers](standard-library/collection-helpers.md) |
 | `io` | Files, directories, console I/O and paths | [Files and I/O](standard-library/files-and-i-o.md) |
 | `os` | Platform, environment, processes and the clock | [Operating system](standard-library/operating-system.md) |
+| `process` | Argv subprocesses: spawn, capture, timeout, kill (POSIX) | [Processes](standard-library/process.md) |
 | `json` | Parsing, building, navigating and printing JSON | [JSON](standard-library/json.md) |
 | `csv` | RFC 4180 reading and writing | [CSV and text encoding](standard-library/csv-and-text-encoding.md) |
 | `regex` | Linear-time regular expressions | [Regular expressions](standard-library/regex.md) |
 | `datetime` | UTC instants, ISO 8601 and durations | [Dates and times](standard-library/datetime.md) |
+| `clock` | Monotonic instants, deadlines and precise sleep | [Clock](standard-library/clock.md) |
 | `net` | TCP, UDP, HTTP and TLS | [Networking](standard-library/networking.md) |
 | `crypt` | Hashing, encryption, signatures and encodings | [Cryptography](standard-library/cryptography.md) |
 | `task` | OS-thread concurrency and Echoes | *Concurrency* |

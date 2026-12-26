@@ -5,7 +5,11 @@ The `datetime` module works with UTC instants and durations. A
 `hour`, `minute`, `second`, `millisecond` — together with
 `epoch_ms`, the Unix timestamp in milliseconds, and the two always
 agree. Construction is validated: a date that does not exist is a
-`Result` error, never a silent rollover into the next month.
+`Result` error, never a silent rollover into the next month. These
+are wall-clock instants — moments on the calendar. To measure how
+long something takes, or to set a deadline that a clock change
+cannot move, use the monotonic `clock` module instead
+([Clock](clock.md)).
 
 ## Creating an instant
 

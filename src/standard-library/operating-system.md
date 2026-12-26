@@ -58,7 +58,12 @@ same program works on every platform.
 code; `os_exec_detach` starts one without waiting. This is the pulse
 the ecosystem's own tools are built on — XPM and xforge drive the
 compiler through it — and it is equally at home in build scripts and
-automation written in XPhage.
+automation written in XPhage. When the arguments are computed rather
+than typed — a path that may contain a space, a list built at runtime
+— reach for the `process` module instead ([Processes](process.md)):
+it spawns from an argument vector with no shell involved, feeds
+stdin, captures stdout and stderr separately, and can poll, time
+out and kill the child.
 
 ## Time
 
@@ -71,7 +76,10 @@ of the week, `os_is_leap_year` answers the calendar question, and
 `os_format_duration_ms` renders a millisecond count for people —
 `90061000` becomes `1d 1h`. For instants you compute with, rather
 than merely display, reach for the `datetime` module
-([Dates and times](datetime.md)).
+([Dates and times](datetime.md)). These are wall-clock readings,
+though: a clock change can step them, so for measuring how long
+something took, or for a deadline, use the monotonic `clock` module
+([Clock](clock.md)) instead.
 
 ```xphage
 {{#include ../../examples/42-os-more.xp}}

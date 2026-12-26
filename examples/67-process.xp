@@ -1,0 +1,67 @@
+~link "process"
+
+pulse show(label: str, r: Result<ProcResult, IoError>) {
+    probe r {
+        diverge Result.Ok(p) -> beam f"{label}: code {p.code}, out [{p.stdout}], err [{p.stderr}], timed out {p.timed_out}"
+        diverge Result.Err(e) -> beam f"{label}: could not spawn ({io_error_kind_name(e.kind)})"
+    }
+}
+
+pulse main() {
+    // Arguments reach the program exactly as written: the space
+    // in "a b" needs no quoting, because no shell is involved.
+    shadow greet: Vec<str> = spawn Vec<str> { }
+    greet.push("printf")
+    greet.push("hello %s!")
+    greet.push("a b")
+    show("printf", proc_run(greet))
+
+    // Feed stdin and capture the reply.
+    shadow cat: Vec<str> = spawn Vec<str> { }
+    cat.push("cat")
+    show("cat", proc_run_stdin(cat, "line1\nline2"))
+
+    // stdout and stderr are captured separately, and a program
+    // that ran and exited non-zero is Ok with that code.
+    shadow streams: Vec<str> = spawn Vec<str> { }
+    streams.push("sh")
+    streams.push("-c")
+    streams.push("printf out; printf err >&2; exit 3")
+    show("streams", proc_run(streams))
+
+    // A missing program is Err(not_found) at spawn time, never
+    // a fake exit code of 127.
+    shadow missing: Vec<str> = spawn Vec<str> { }
+    missing.push("xphage_no_such_program_zz")
+    show("missing", proc_run(missing))
+
+    // A deadline kills the child and reports the partial output.
+    shadow slow: Vec<str> = spawn Vec<str> { }
+    slow.push("sh")
+    slow.push("-c")
+    slow.push("printf started; exec sleep 5")
+    show("timeout", proc_run_timeout(slow, "", 100))
+
+    // Spawn, poll, kill, wait: the supervision shape.
+    shadow sleeper: Vec<str> = spawn Vec<str> { }
+    sleeper.push("sh")
+    sleeper.push("-c")
+    sleeper.push("exec sleep 5")
+    probe proc_spawn(sleeper) {
+        diverge Result.Ok(child) -> {
+            probe proc_try_wait(child) {
+                diverge Option.Some(code) -> beam f"already exited with {code}"
+                diverge Option.None -> beam "still running"
+            }
+            probe proc_kill(child, PROC_SIG_TERM) {
+                diverge Result.Ok(sent) -> beam f"signal sent: {sent}"
+                diverge Result.Err(e) -> beam f"kill failed: {e.message}"
+            }
+            probe proc_wait(child) {
+                diverge Result.Ok(code) -> beam f"waited: code {code}"
+                diverge Result.Err(e) -> beam f"wait failed: {e.message}"
+            }
+        }
+        diverge Result.Err(e) -> beam f"could not spawn: {e.message}"
+    }
+}

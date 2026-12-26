@@ -1,0 +1,35 @@
+~link "clock"
+
+pulse main() {
+    // Successive readings never decrease: this clock cannot be
+    // stepped backwards by a clock change.
+    atom first = clock_monotonic_ns()
+    atom second = clock_monotonic_ns()
+    beam f"readings never decrease: {second >= first}"
+    beam f"resolution is positive: {clock_resolution_ns() > 0}"
+
+    // Instant arithmetic is exact.
+    atom start = clock_now()
+    atom later = clock_add_ns(start, 1234567)
+    beam f"1234567 ns later, measured back: {clock_since_ns(later, start)}"
+
+    // A precise sleep sleeps at least as long as asked.
+    atom before = clock_now()
+    clock_sleep_us(1500)
+    beam f"slept at least 1500 us: {clock_elapsed_us(before) >= 1500}"
+
+    // Fix a deadline once, then ask how long is left.
+    atom deadline = clock_deadline_after_ms(30)
+    beam f"deadline already passed: {clock_expired(deadline)}"
+    beam f"time remaining is positive: {clock_remaining_ns(deadline) > 0}"
+    clock_sleep_until(deadline)
+    beam f"deadline passed after sleep_until: {clock_expired(deadline)}"
+    beam f"remaining is now signed past zero: {clock_remaining_ns(deadline) <= 0}"
+
+    // Sleeping until a deadline that has already passed, and
+    // sleeping for a non-positive interval, return immediately.
+    atom quick = clock_now()
+    clock_sleep_until(deadline)
+    clock_sleep_ns(0 - 1000000)
+    beam f"past deadline returns at once: {clock_elapsed_ms(quick) < 1000}"
+}
