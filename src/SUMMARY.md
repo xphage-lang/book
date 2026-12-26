@@ -114,6 +114,7 @@
   - [Clock: monotonic time and deadlines](standard-library/clock.md)
   - [File locks: taking turns between processes](standard-library/filelock.md)
   - [Signals: hearing Ctrl-C without a handler](standard-library/signal.md)
+  - [Memory-mapped files: patching bytes in place](standard-library/mmap.md)
   - [Networking](standard-library/networking.md)
   - [Cryptography](standard-library/cryptography.md)
   - [Core](standard-library/core.md)
