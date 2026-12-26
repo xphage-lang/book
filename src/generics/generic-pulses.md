@@ -27,6 +27,14 @@ The annotation still has to fit: a parameter whose type has the
 wrong shape for the expected type, or a later argument that
 disagrees with the type already inferred, is a compile error.
 
+The same holds for a method's own type parameters. A generic method
+such as `pulse map<U>(self, f: pulse(T) -> U) -> U` inside
+`impl<T> Box<T>` infers `U` from the closure argument — its annotated
+parameter type or its body's return type — or from a later argument,
+so `b.map(|x| f"n={x}")` on a `Box<int>` produces a `str` with no
+annotation anywhere. The receiver fixes the impl's parameters first;
+each distinct method instantiation is then specialized for that call.
+
 ```xphage
 {{#include ../../examples/20-generics.xp}}
 ```
