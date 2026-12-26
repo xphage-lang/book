@@ -32,6 +32,7 @@ reads as one vocabulary rather than sixteen separate ones.
 | `datetime` | UTC instants, ISO 8601 and durations | [Dates and times](standard-library/datetime.md) |
 | `clock` | Monotonic instants, deadlines and precise sleep | [Clock](standard-library/clock.md) |
 | `filelock` | Advisory whole-file locks between processes | [File locks](standard-library/filelock.md) |
+| `signal` | OS signals as pollable counters, clean shutdown | [Signals](standard-library/signal.md) |
 | `net` | TCP, UDP, HTTP and TLS | [Networking](standard-library/networking.md) |
 | `crypt` | Hashing, encryption, signatures and encodings | [Cryptography](standard-library/cryptography.md) |
 | `task` | OS-thread concurrency and Echoes | *Concurrency* |

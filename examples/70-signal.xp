@@ -1,0 +1,22 @@
+~link "signal"
+~link "io"
+
+// Signals as pollable counters: watch the shutdown pair, then
+// raise SIGTERM to ourselves to see the flag arrive. A real
+// daemon would poll signal_shutdown_requested() in its main
+// loop and shut down cleanly when it turns true.
+
+pulse main() {
+    probe signal_watch_shutdown() {
+        diverge Result.Ok(v) -> beam "watching SIGINT and SIGTERM"
+        diverge Result.Err(e) -> beam f"watch failed: {e.message}"
+    }
+    beam f"shutdown requested: {signal_shutdown_requested()}"
+    signal_raise(SIGNAL_TERM)
+    beam f"arrived within 2s: {signal_wait_timeout(SIGNAL_TERM, 2000)}"
+    probe signal_take_shutdown() {
+        diverge Option.Some(s) -> beam f"shutting down cleanly on {signal_name(s)}"
+        diverge Option.None -> beam "no shutdown signal"
+    }
+    beam f"shutdown requested: {signal_shutdown_requested()}"
+}
