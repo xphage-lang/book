@@ -33,6 +33,7 @@ reads as one vocabulary rather than sixteen separate ones.
 | `clock` | Monotonic instants, deadlines and precise sleep | [Clock](standard-library/clock.md) |
 | `filelock` | Advisory whole-file locks between processes | [File locks](standard-library/filelock.md) |
 | `signal` | OS signals as pollable counters, clean shutdown | [Signals](standard-library/signal.md) |
+| `mmap` | Memory-mapped files, bounds-checked byte access (POSIX) | [Memory-mapped files](standard-library/mmap.md) |
 | `net` | TCP, UDP, HTTP and TLS | [Networking](standard-library/networking.md) |
 | `crypt` | Hashing, encryption, signatures and encodings | [Cryptography](standard-library/cryptography.md) |
 | `task` | OS-thread concurrency and Echoes | *Concurrency* |
