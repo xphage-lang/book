@@ -1,0 +1,76 @@
+~link "filelock"
+~link "io"
+
+pulse main() {
+    // A lock file in the temp directory, created when missing.
+    atom dir = io_make_temp_dir()
+    probe dir {
+        diverge Result.Ok(d) -> {
+            atom path = f"{d}/app.lock"
+
+            // Nobody holds it yet.
+            probe filelock_probe(path) {
+                diverge Result.Ok(held) -> beam f"held before acquire: {held}"
+                diverge Result.Err(e) -> beam f"probe error: {e.kind}"
+            }
+
+            // Take the exclusive lock. While it is held, even
+            // this same process contends with itself: the lock
+            // belongs to the open file, not to the process.
+            probe filelock_exclusive(path) {
+                diverge Result.Ok(lock) -> {
+                    beam f"exclusive held: {filelock_is_exclusive(lock)}"
+                    probe filelock_try_exclusive(path) {
+                        diverge Result.Ok(opt) -> {
+                            probe opt {
+                                diverge Option.Some(second) -> {
+                                    beam "second exclusive granted"
+                                    filelock_release(second)
+                                }
+                                diverge Option.None -> beam "second exclusive contended"
+                            }
+                        }
+                        diverge Result.Err(e) -> beam f"try error: {e.kind}"
+                    }
+                    probe filelock_probe(path) {
+                        diverge Result.Ok(held) -> beam f"held while locked: {held}"
+                        diverge Result.Err(e) -> beam f"probe error: {e.kind}"
+                    }
+                    filelock_release(lock)
+                }
+                diverge Result.Err(e) -> beam f"acquire error: {e.kind}"
+            }
+
+            // After release it is free again. Shared holders
+            // coexist with each other.
+            probe filelock_shared(path) {
+                diverge Result.Ok(first) -> {
+                    probe filelock_try_shared(path) {
+                        diverge Result.Ok(opt) -> {
+                            probe opt {
+                                diverge Option.Some(second) -> {
+                                    beam "shared holders coexist"
+                                    filelock_release(second)
+                                }
+                                diverge Option.None -> beam "shared contended"
+                            }
+                        }
+                        diverge Result.Err(e) -> beam f"try error: {e.kind}"
+                    }
+                    filelock_release(first)
+                }
+                diverge Result.Err(e) -> beam f"acquire error: {e.kind}"
+            }
+
+            probe io_delete(path) {
+                diverge Result.Ok(n) -> beam f"lock file cleaned up: {!io_exists(path)}"
+                diverge Result.Err(e) -> beam f"cleanup error: {e.kind}"
+            }
+            probe io_delete(d) {
+                diverge Result.Ok(n) -> { }
+                diverge Result.Err(e) -> beam f"cleanup error: {e.kind}"
+            }
+        }
+        diverge Result.Err(e) -> beam f"temp dir error: {e.kind}"
+    }
+}

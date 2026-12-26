@@ -31,6 +31,7 @@ reads as one vocabulary rather than sixteen separate ones.
 | `regex` | Linear-time regular expressions | [Regular expressions](standard-library/regex.md) |
 | `datetime` | UTC instants, ISO 8601 and durations | [Dates and times](standard-library/datetime.md) |
 | `clock` | Monotonic instants, deadlines and precise sleep | [Clock](standard-library/clock.md) |
+| `filelock` | Advisory whole-file locks between processes | [File locks](standard-library/filelock.md) |
 | `net` | TCP, UDP, HTTP and TLS | [Networking](standard-library/networking.md) |
 | `crypt` | Hashing, encryption, signatures and encodings | [Cryptography](standard-library/cryptography.md) |
 | `task` | OS-thread concurrency and Echoes | *Concurrency* |

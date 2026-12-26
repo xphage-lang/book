@@ -112,6 +112,7 @@
   - [Regular expressions](standard-library/regex.md)
   - [Dates and times](standard-library/datetime.md)
   - [Clock: monotonic time and deadlines](standard-library/clock.md)
+  - [File locks: taking turns between processes](standard-library/filelock.md)
   - [Networking](standard-library/networking.md)
   - [Cryptography](standard-library/cryptography.md)
   - [Core](standard-library/core.md)
