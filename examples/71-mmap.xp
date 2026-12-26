@@ -1,0 +1,78 @@
+~link "mmap"
+~link "io"
+
+// Memory-mapped files: create a fixed-size file, patch bytes in
+// place through the mapping, flush, then reopen read-only and
+// read the same bytes back. No whole-file copy in either
+// direction; every access is bounds-checked.
+
+pulse main() {
+    atom dir = io_make_temp_dir()
+    probe dir {
+        diverge Result.Ok(d) -> {
+            atom path = f"{d}/index.bin"
+
+            // Create (or truncate) to exactly 16 zero-filled
+            // bytes and map read-write.
+            probe mmap_create(path, 16) {
+                diverge Result.Ok(m) -> {
+                    beam f"mapped length: {mmap_len(m)}"
+                    beam f"writable: {mmap_is_writable(m)}"
+
+                    // A copied window in, one byte patched.
+                    probe mmap_write_slice(m, 0, "XPhage") {
+                        diverge Result.Ok(n) -> beam f"wrote slice: {n} bytes"
+                        diverge Result.Err(e) -> beam f"write error: {io_error_kind_name(e.kind)}"
+                    }
+                    probe mmap_set(m, 6, 33) {
+                        diverge Result.Ok(v) -> beam "patched byte 6 to '!'"
+                        diverge Result.Err(e) -> beam f"set error: {io_error_kind_name(e.kind)}"
+                    }
+                    probe mmap_get(m, 0) {
+                        diverge Result.Ok(b) -> beam f"byte 0: {b}"
+                        diverge Result.Err(e) -> beam f"get error: {io_error_kind_name(e.kind)}"
+                    }
+
+                    // Out of bounds is an error, never a wild read.
+                    probe mmap_get(m, 16) {
+                        diverge Result.Ok(b) -> beam f"byte 16: {b}"
+                        diverge Result.Err(e) -> beam f"byte 16 refused: {io_error_kind_name(e.kind)}"
+                    }
+
+                    probe mmap_flush(m) {
+                        diverge Result.Ok(v) -> beam "flushed to file"
+                        diverge Result.Err(e) -> beam f"flush error: {io_error_kind_name(e.kind)}"
+                    }
+                    mmap_close(m)
+                }
+                diverge Result.Err(e) -> beam f"create error: {io_error_kind_name(e.kind)}"
+            }
+
+            // Reopen read-only: the stores landed in the file.
+            probe mmap_open_read(path) {
+                diverge Result.Ok(m) -> {
+                    probe mmap_read_slice(m, 0, 7) {
+                        diverge Result.Ok(s) -> beam f"read back: {s}"
+                        diverge Result.Err(e) -> beam f"read error: {io_error_kind_name(e.kind)}"
+                    }
+                    probe mmap_set(m, 0, 65) {
+                        diverge Result.Ok(v) -> beam "read-only store allowed"
+                        diverge Result.Err(e) -> beam f"read-only store refused: {io_error_kind_name(e.kind)}"
+                    }
+                    mmap_close(m)
+                }
+                diverge Result.Err(e) -> beam f"open error: {io_error_kind_name(e.kind)}"
+            }
+
+            probe io_delete(path) {
+                diverge Result.Ok(n) -> beam f"file cleaned up: {!io_exists(path)}"
+                diverge Result.Err(e) -> beam f"cleanup error: {io_error_kind_name(e.kind)}"
+            }
+            probe io_delete(d) {
+                diverge Result.Ok(n) -> { }
+                diverge Result.Err(e) -> beam f"cleanup error: {io_error_kind_name(e.kind)}"
+            }
+        }
+        diverge Result.Err(e) -> beam f"temp dir error: {io_error_kind_name(e.kind)}"
+    }
+}
