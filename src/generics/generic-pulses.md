@@ -17,6 +17,16 @@ inferred from the argument, so `identity(42)` works on `int` and
 as ordinary pulses while the signature stays fully checked: passing a
 fallback of the wrong type is a compile error, not a runtime surprise.
 
+A closure argument can fix a type parameter too. When a generic pulse
+takes a `pulse(Box<T>) -> T`, passing `|bx: Box<int>| bx.value + 1`
+infers `T = int` from the annotated parameter — nested generics
+included — and when it takes a `pulse(T) -> U`, the closure body's
+return type can infer `U`, so mapping a `Vec<int>` with
+`|x| f"n={x}"` produces a `Vec<str>` with no annotation anywhere.
+The annotation still has to fit: a parameter whose type has the
+wrong shape for the expected type, or a later argument that
+disagrees with the type already inferred, is a compile error.
+
 ```xphage
 {{#include ../../examples/20-generics.xp}}
 ```
