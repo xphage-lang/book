@@ -33,6 +33,11 @@ print diagnostics, `os_stdin_is_tty`, `os_stdout_is_tty` and
 can be offered only where it will be seen, and `os_which(name)`
 looks a program up on `PATH` as an `Option<str>` — the way to find
 the system linker without hard-coding where it lives.
+`os_env_all` snapshots every environment variable as a
+`Map<str, str>` — later set/remove calls do not change the
+snapshot, and a variable set to the empty string stays
+present — which is how a driver records the environment it
+was invoked with.
 Command-line arguments come from `os_argc`, `os_arg(i)` (an `Option`,
 so an out-of-range index is absence rather than a crash) and
 `os_args`, which returns them all as a `Vec<str>`. `os_pid` and
@@ -89,7 +94,7 @@ slept 1 ms
 | Group | Pulses |
 |---|---|
 | Platform | `os_platform`, `os_arch`, `os_is_64bit`, `os_name`, `os_cpu_count`, `os_cpu_model`, `os_hostname`, `os_username`, `os_total_ram_mb`, `os_free_ram_mb`, `os_uptime_ms` |
-| Environment | `os_env_get`, `os_env_set`, `os_env_has`, `os_env_remove`, `os_which`, `os_stdin_is_tty`, `os_stdout_is_tty`, `os_stderr_is_tty` |
+| Environment | `os_env_get`, `os_env_set`, `os_env_has`, `os_env_remove`, `os_env_all`, `os_which`, `os_stdin_is_tty`, `os_stdout_is_tty`, `os_stderr_is_tty` |
 | Arguments and process | `os_argc`, `os_arg`, `os_args`, `os_pid`, `os_ppid`, `os_exit`, `os_exec`, `os_exec_detach` |
 | Directories | `os_cwd`, `os_chdir`, `os_home_dir`, `os_config_dir`, `os_temp_dir` |
 | Time | `os_time_ms`, `os_time_ns`, `os_sleep`, `os_date`, `os_time`, `os_datetime`, `os_timestamp_to_date`, `os_date_to_timestamp`, `os_weekday`, `os_weekday_name`, `os_is_leap_year`, `os_format_duration_ms` |

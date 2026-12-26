@@ -39,7 +39,19 @@ For build-driver questions there is metadata beyond size:
 and `io_is_executable` classify without failing, and
 `io_canonical_path` resolves a path with symlinks followed — the
 identity two different spellings of one module file share — as a
-`Result` that errors when the path does not exist.
+`Result` that errors when the path does not exist. The rest of
+the driver surface: `io_permissions` and `io_set_permissions`
+read and set POSIX mode bits as one `int` (compose them from
+the `IO_PERM_*` constants; an out-of-range mode is
+`Err(invalid_input)`, never silently masked),
+`io_read_link` returns a symlink's stored target exactly as
+written — broken links included — and errors for a non-link,
+`io_create_symlink` creates a link (dangling targets allowed),
+and `io_set_mtime_ms` stamps a file's modification time, the
+write side of the incremental-rebuild comparison. On Windows
+permissions honour only the read-only bit, `io_read_link` is
+not implemented, symlink creation needs Developer Mode or
+elevation, and mtime setting has one-second resolution.
 
 ```xphage
 {{#include ../../examples/41-io-paths.xp}}
@@ -113,7 +125,7 @@ handler covers files, processes and sockets alike.
 | Group | Pulses |
 |---|---|
 | Files | `io_read`, `io_read_bytes`, `io_write`, `io_write_bytes`, `io_append`, `io_read_lines`, `io_write_lines`, `io_append_line`, `io_copy`, `io_move`, `io_delete`, `io_size` |
-| Directories | `io_exists`, `io_is_file`, `io_is_dir`, `io_mkdir`, `io_mkdir_all`, `io_list_dir`, `io_temp_file`, `io_temp_dir`, `io_make_temp_dir`, `io_mtime_ms`, `io_is_symlink`, `io_is_executable`, `io_canonical_path` |
+| Directories | `io_exists`, `io_is_file`, `io_is_dir`, `io_mkdir`, `io_mkdir_all`, `io_list_dir`, `io_temp_file`, `io_temp_dir`, `io_make_temp_dir`, `io_mtime_ms`, `io_set_mtime_ms`, `io_is_symlink`, `io_is_executable`, `io_canonical_path`, `io_permissions`, `io_set_permissions`, `io_read_link`, `io_create_symlink` |
 | Console | `print`, `eprint`, `input` (line output is the `beam` statement) |
 | Paths | `path_join`, `path_join3`, `path_join_all`, `path_basename`, `path_dirname`, `path_extension`, `path_stem`, `path_with_extension`, `path_with_file_name`, `path_components`, `path_strip_prefix`, `path_relative_to`, `path_normalize`, `path_is_absolute`, `path_absolute` |
 | Errors | `io_error`, `io_error_kind_name` |
