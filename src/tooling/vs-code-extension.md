@@ -4,7 +4,7 @@ The official [VS Code extension](https://github.com/xphage-lang/vscode-xphage)
 brings XPhage into Visual Studio Code:
 
 - Syntax highlighting for `.xp`, `.xh`, `.xui` and `.xp0` files,
-  including f-strings, `~link`, and the Fusion UI `.xui`
+  including f-strings, `~link`, and the PhageUI `.xui`
   vocabulary (`fusion`, `flux`, widgets, `weave()` modifiers).
 - Live diagnostics, completion, hover and go-to-definition,
   driven by `xphage lsp`.

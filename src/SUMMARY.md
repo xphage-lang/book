@@ -154,7 +154,7 @@
   - [Task utilities](concurrency/task-utilities.md)
   - [Echoes](concurrency/echoes.md)
 
-- [Fusion UI: Declarative `.xui` Screens](fusion-ui.md)
+- [PhageUI: Declarative `.xui` Screens](fusion-ui.md)
   - [Your first screen](fusion-ui/your-first-screen.md)
   - [The professional vocabulary](fusion-ui/the-professional-vocabulary.md)
 
